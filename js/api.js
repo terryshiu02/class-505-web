@@ -1,0 +1,448 @@
+/* ==========================================================================
+   505 班級網頁 — 資料與雲端串接層 (GAS Cloud Mode + Local Demo Mode)
+   ========================================================================== */
+
+(function () {
+  const LS_DATA_KEY = "class505_local_data_v1";
+  const LS_PWD_KEY = "class505_demo_password_v1";
+  const LS_GAS_URL_KEY = "class505_gas_api_url_v1";
+  const SS_TOKEN_KEY = "class505_admin_token_v1";
+
+  function deepClone(obj) {
+    return JSON.parse(JSON.stringify(obj));
+  }
+
+  function getGasUrl() {
+    const override = (localStorage.getItem(LS_GAS_URL_KEY) || "").trim();
+    if (override) return override;
+    return (window.CLASS_CONFIG && window.CLASS_CONFIG.GAS_API_URL || "").trim();
+  }
+
+  function setGasUrl(url) {
+    const clean = (url || "").trim();
+    if (clean) {
+      localStorage.setItem(LS_GAS_URL_KEY, clean);
+    } else {
+      localStorage.removeItem(LS_GAS_URL_KEY);
+    }
+  }
+
+  function isCloudMode() {
+    return Boolean(getGasUrl());
+  }
+
+  function getToken() {
+    return sessionStorage.getItem(SS_TOKEN_KEY) || "";
+  }
+
+  function setToken(token) {
+    if (token) sessionStorage.setItem(SS_TOKEN_KEY, token);
+    else sessionStorage.removeItem(SS_TOKEN_KEY);
+  }
+
+  // 解析各種 Google Drive 網址或純資料夾 ID，抽出正確 ID
+  function extractDriveId(input) {
+    const str = (input || "").trim();
+    if (!str) return "";
+    const folderMatch = str.match(/\/folders\/([a-zA-Z0-9_-]+)/);
+    if (folderMatch) return folderMatch[1];
+    const fileMatch = str.match(/\/d\/([a-zA-Z0-9_-]+)/);
+    if (fileMatch) return fileMatch[1];
+    const idParam = str.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+    if (idParam) return idParam[1];
+    return str;
+  }
+
+  // 將 Google Drive 檔案連結轉成可嵌入網頁的縮圖網址
+  function normalizeImageUrl(url, size = 1200) {
+    const str = (url || "").trim();
+    if (!str) return "";
+    if (str.startsWith("data:") || str.startsWith("blob:")) return str;
+    if (str.includes("drive.google.com/file/d/") || str.includes("drive.google.com/open?")) {
+      const id = extractDriveId(str);
+      if (id) return `https://drive.google.com/thumbnail?id=${id}&sz=w${size}`;
+    }
+    return str;
+  }
+
+  // 圖片載入失敗時，自動在 drive thumbnail 與 lh3.googleusercontent 之間切換備援
+  function getFallbackImageUrl(photo) {
+    if (!photo || !photo.id) return "";
+    return `https://lh3.googleusercontent.com/d/${photo.id}=w1200`;
+  }
+
+  // ---------- Local Demo Store ----------
+  function loadLocalStore() {
+    try {
+      const raw = localStorage.getItem(LS_DATA_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        return Object.assign(deepClone(window.CLASS_CONFIG.DEFAULT_DATA), parsed);
+      }
+    } catch (e) {
+      console.warn("讀取本機資料失敗，回復預設值：", e);
+    }
+    const init = deepClone(window.CLASS_CONFIG.DEFAULT_DATA);
+    saveLocalStore(init);
+    return init;
+  }
+
+  function saveLocalStore(data) {
+    localStorage.setItem(LS_DATA_KEY, JSON.stringify(data));
+  }
+
+  // 合併相簿原始資料與後台自訂設定 (albumMeta)
+  function mergeAlbumsWithMeta(rawAlbums, albumMetaList, includeHidden = false) {
+    const metaMap = new Map();
+    (albumMetaList || []).forEach((m) => {
+      if (m && m.folderId) metaMap.set(String(m.folderId), m);
+    });
+
+    const merged = (rawAlbums || []).map((alb, idx) => {
+      const meta = metaMap.get(String(alb.folderId)) || {};
+      const photos = alb.photos || [];
+      const defaultCover = photos.length > 0 ? photos[0].thumbnailUrl : "";
+      return {
+        folderId: alb.folderId,
+        folderName: alb.folderName || "未命名相簿",
+        displayTitle: (meta.customTitle || "").trim() || alb.folderName || "未命名相簿",
+        description: (meta.description || "").trim(),
+        coverUrl: normalizeImageUrl(meta.coverUrl, 900) || defaultCover,
+        customCoverUrl: meta.coverUrl || "",
+        hidden: Boolean(meta.hidden),
+        sortOrder: Number.isFinite(Number(meta.sortOrder)) ? Number(meta.sortOrder) : idx + 10,
+        driveUrl: alb.driveUrl || `https://drive.google.com/drive/folders/${alb.folderId}`,
+        updatedAt: alb.updatedAt || "",
+        photoCount: photos.length,
+        photos
+      };
+    });
+
+    merged.sort((a, b) => a.sortOrder - b.sortOrder);
+    return includeHidden ? merged : merged.filter((a) => !a.hidden);
+  }
+
+  // ---------- GAS Network Helpers ----------
+  async function gasGet(params = {}) {
+    const base = getGasUrl();
+    const qs = new URLSearchParams(params).toString();
+    const url = qs ? `${base}${base.includes("?") ? "&" : "?"}${qs}` : base;
+    const res = await fetch(url, { method: "GET", redirect: "follow" });
+    if (!res.ok) throw new Error(`HTTP 錯誤 (${res.status})`);
+    const json = await res.json();
+    if (json && json.ok === false) {
+      throw new Error(json.error || "雲端 API 回傳錯誤");
+    }
+    return json;
+  }
+
+  async function gasPost(payload) {
+    const base = getGasUrl();
+    const body = Object.assign({ token: getToken() }, payload);
+    // 使用 text/plain 避免觸發 GAS 不支援的 CORS Preflight OPTIONS
+    const res = await fetch(base, {
+      method: "POST",
+      redirect: "follow",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(body)
+    });
+    if (!res.ok) throw new Error(`HTTP 錯誤 (${res.status})`);
+    const json = await res.json();
+    if (json && json.ok === false) {
+      if (json.code === "UNAUTHORIZED") {
+        setToken("");
+      }
+      throw new Error(json.error || "雲端寫入失敗");
+    }
+    return json;
+  }
+
+  // ---------- Client-side Image Compression for Fast Drive Upload ----------
+  function compressImageFile(file, maxDimension = 1600, quality = 0.84) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onerror = () => reject(new Error("無法讀取圖片檔案"));
+      reader.onload = () => {
+        const img = new Image();
+        img.onerror = () => reject(new Error("不支援的圖片格式"));
+        img.onload = () => {
+          let { width, height } = img;
+          if (width > maxDimension || height > maxDimension) {
+            if (width >= height) {
+              height = Math.round((height * maxDimension) / width);
+              width = maxDimension;
+            } else {
+              width = Math.round((width * maxDimension) / height);
+              height = maxDimension;
+            }
+          }
+          const canvas = document.createElement("canvas");
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, width, height);
+          const mimeType = file.type === "image/png" ? "image/png" : "image/jpeg";
+          const dataUrl = canvas.toDataURL(mimeType, quality);
+          const base64Data = dataUrl.split(",")[1];
+          resolve({
+            dataUrl,
+            base64Data,
+            mimeType,
+            width,
+            height,
+            fileName: file.name
+          });
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  // ---------- Public Unified API ----------
+  const ClassAPI = {
+    isCloudMode,
+    getGasUrl,
+    setGasUrl,
+    getToken,
+    setToken,
+    extractDriveId,
+    normalizeImageUrl,
+    getFallbackImageUrl,
+    compressImageFile,
+
+    async testConnection(customUrl) {
+      const url = (customUrl || getGasUrl()).trim();
+      if (!url) throw new Error("請先輸入 Google Apps Script 網路應用程式網址");
+      const sep = url.includes("?") ? "&" : "?";
+      const res = await fetch(`${url}${sep}action=ping`, { method: "GET", redirect: "follow" });
+      if (!res.ok) throw new Error(`連線失敗 (HTTP ${res.status})`);
+      const json = await res.json();
+      if (!json || json.ok !== true) {
+        throw new Error(json && json.error ? json.error : "回應格式不正確，請確認部署權限設為「所有人」");
+      }
+      return json;
+    },
+
+    async getAllData({ forceRefresh = false, includeHiddenAlbums = false } = {}) {
+      if (isCloudMode()) {
+        const res = await gasGet({
+          action: "getAll",
+          refresh: forceRefresh ? "1" : "0"
+        });
+        const data = res.data || {};
+        const albums = mergeAlbumsWithMeta(data.albums || [], data.albumMeta || [], includeHiddenAlbums);
+        return {
+          mode: "cloud",
+          settings: Object.assign(deepClone(window.CLASS_CONFIG.DEFAULT_DATA.settings), data.settings || {}),
+          announcements: data.announcements || [],
+          contactBooks: data.contactBooks || [],
+          honors: data.honors || [],
+          works: data.works || [],
+          timetable: (data.timetable && data.timetable.length) ? data.timetable : deepClone(window.CLASS_CONFIG.DEFAULT_DATA.timetable),
+          calendar: data.calendar || [],
+          links: data.links || [],
+          albumMeta: data.albumMeta || [],
+          albums,
+          rawAlbums: data.albums || [],
+          driveError: data.driveError || ""
+        };
+      }
+
+      const local = loadLocalStore();
+      const albums = mergeAlbumsWithMeta(local.demoAlbums || [], local.albumMeta || [], includeHiddenAlbums);
+      return {
+        mode: "demo",
+        settings: local.settings,
+        announcements: local.announcements,
+        contactBooks: local.contactBooks,
+        honors: local.honors,
+        works: local.works,
+        timetable: local.timetable,
+        calendar: local.calendar,
+        links: local.links,
+        albumMeta: local.albumMeta,
+        albums,
+        rawAlbums: local.demoAlbums || [],
+        driveError: ""
+      };
+    },
+
+    async login(password) {
+      if (isCloudMode()) {
+        const res = await gasPost({ action: "login", password });
+        setToken(res.token);
+        return { ok: true, mode: "cloud" };
+      }
+      const savedPwd = localStorage.getItem(LS_PWD_KEY) || window.CLASS_CONFIG.DEFAULT_DEMO_PASSWORD;
+      if (password !== savedPwd) {
+        throw new Error("密碼不正確（展示模式預設密碼為 505admin）");
+      }
+      setToken("demo-token-" + Date.now());
+      return { ok: true, mode: "demo" };
+    },
+
+    logout() {
+      setToken("");
+    },
+
+    async saveCollection(collectionName, items) {
+      if (isCloudMode()) {
+        return gasPost({
+          action: "saveCollection",
+          collection: collectionName,
+          items
+        });
+      }
+      const local = loadLocalStore();
+      local[collectionName] = items;
+      saveLocalStore(local);
+      return { ok: true };
+    },
+
+    async saveSettings(settings) {
+      if (isCloudMode()) {
+        return gasPost({
+          action: "saveSettings",
+          settings
+        });
+      }
+      const local = loadLocalStore();
+      local.settings = settings;
+      saveLocalStore(local);
+      return { ok: true };
+    },
+
+    async changePassword(currentPassword, newPassword) {
+      if (!newPassword || newPassword.length < 4) {
+        throw new Error("新密碼至少需要 4 個字元");
+      }
+      if (isCloudMode()) {
+        return gasPost({
+          action: "changePassword",
+          currentPassword,
+          newPassword
+        });
+      }
+      const savedPwd = localStorage.getItem(LS_PWD_KEY) || window.CLASS_CONFIG.DEFAULT_DEMO_PASSWORD;
+      if (currentPassword !== savedPwd) {
+        throw new Error("目前的密碼輸入不正確");
+      }
+      localStorage.setItem(LS_PWD_KEY, newPassword);
+      return { ok: true };
+    },
+
+    async createDriveAlbum(folderName, parentFolderId) {
+      const cleanName = (folderName || "").trim();
+      if (!cleanName) throw new Error("請輸入新相簿名稱");
+
+      if (isCloudMode()) {
+        return gasPost({
+          action: "createAlbumFolder",
+          folderName: cleanName,
+          parentFolderId: extractDriveId(parentFolderId)
+        });
+      }
+
+      const local = loadLocalStore();
+      const newFolder = {
+        folderId: "demo-album-" + Date.now(),
+        folderName: cleanName,
+        driveUrl: `https://drive.google.com/drive/u/0/folders/${local.settings.driveFolderId}`,
+        updatedAt: new Date().toISOString().slice(0, 10),
+        photos: []
+      };
+      local.demoAlbums = [newFolder, ...(local.demoAlbums || [])];
+      saveLocalStore(local);
+      return { ok: true, folder: newFolder };
+    },
+
+    async uploadPhotoToDrive({ folderId, fileName, mimeType, base64Data, dataUrl }) {
+      if (isCloudMode()) {
+        return gasPost({
+          action: "uploadPhoto",
+          folderId: extractDriveId(folderId),
+          fileName,
+          mimeType,
+          base64Data
+        });
+      }
+
+      const local = loadLocalStore();
+      const target = (local.demoAlbums || []).find((a) => a.folderId === folderId) || local.demoAlbums[0];
+      if (!target) throw new Error("找不到目標相簿");
+      const newPhoto = {
+        id: "demo-photo-" + Date.now() + Math.random().toString(36).slice(2, 6),
+        name: fileName,
+        thumbnailUrl: dataUrl,
+        fullUrl: dataUrl,
+        viewUrl: target.driveUrl,
+        dateCreated: new Date().toISOString().slice(0, 10)
+      };
+      target.photos.unshift(newPhoto);
+      target.updatedAt = newPhoto.dateCreated;
+      saveLocalStore(local);
+      return { ok: true, photo: newPhoto };
+    },
+
+    resetDemoData() {
+      localStorage.removeItem(LS_DATA_KEY);
+      localStorage.removeItem(LS_PWD_KEY);
+    },
+
+    exportLocalBackup(data) {
+      const payload = {
+        exportedAt: new Date().toISOString(),
+        settings: data.settings,
+        announcements: data.announcements,
+        contactBooks: data.contactBooks,
+        honors: data.honors,
+        works: data.works,
+        timetable: data.timetable,
+        calendar: data.calendar,
+        links: data.links,
+        albumMeta: data.albumMeta
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `505班級網頁備份_${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+  };
+
+  // 共用 Toast 通知工具
+  window.showToast = function (message, type = "info") {
+    let container = document.getElementById("toastContainer");
+    if (!container) {
+      container = document.createElement("div");
+      container.id = "toastContainer";
+      container.className = "toast-container";
+      document.body.appendChild(container);
+    }
+    const toast = document.createElement("div");
+    toast.className = `toast toast-${type}`;
+    const icon = type === "success" ? "✅" : type === "error" ? "⚠️" : "💬";
+    toast.innerHTML = `<span>${icon}</span><span>${escapeHtml(message)}</span>`;
+    container.appendChild(toast);
+    setTimeout(() => {
+      toast.style.opacity = "0";
+      toast.style.transform = "translateY(8px)";
+      toast.style.transition = "0.2s ease";
+      setTimeout(() => toast.remove(), 220);
+    }, 3200);
+  };
+
+  window.escapeHtml = function (str) {
+    return String(str == null ? "" : str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  };
+
+  window.ClassAPI = ClassAPI;
+})();
