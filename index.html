@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>新豐國小 505 班級網頁</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+  <!-- Demo Mode Notice Banner -->
+  <div id="modeBanner" class="mode-banner hidden">
+    <span>🌿 目前為<strong>本機展示模式</strong>（尚未連結 Google Apps Script 雲端後端）。</span>
+    <a href="admin.html#settings">前往後台設定雲端連動 →</a>
+  </div>
+
+  <!-- Header Navigation -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <div id="navBrandCode" class="brand-mark">505</div>
+        <div class="brand-text">
+          <span id="navSchoolName" class="brand-school">新豐國小 · 115學年度</span>
+          <span id="navClassName" class="brand-name">五年五班 班級網頁</span>
+        </div>
+      </a>
+
+      <ul id="navLinks" class="nav-links">
+        <li><a href="#board">公告與聯絡簿</a></li>
+        <li><a href="#gallery">班級相簿</a></li>
+        <li><a href="#honors">榮譽榜與作品</a></li>
+        <li><a href="#schedule">課表與行事曆</a></li>
+        <li><a href="#links">學習資源</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="admin.html" class="btn btn-soft btn-sm">🔐 教師後台</a>
+        <button id="navToggle" class="nav-toggle" type="button" aria-label="展開選單">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section & Teacher's Message -->
+  <section id="top" class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div id="heroKicker" class="hero-kicker">
+          <span>🏫</span>
+          <span>新豐國小 · 115學年度 五年五班</span>
+        </div>
+        <h1 id="heroTitle" class="hero-title">歡迎來到 <span>505 班</span>的成長小天地</h1>
+        <p id="heroSubtitle" class="hero-subtitle">
+          記錄每一天的學習足跡、班級點滴與孩子們最燦爛的笑容。一起快樂學習、溫暖成長！
+        </p>
+
+        <div class="hero-cta">
+          <a href="#gallery" class="btn btn-primary">📷 瀏覽班級相簿</a>
+          <a href="#board" class="btn btn-outline">📒 查看今日聯絡簿</a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat-pill">
+            <span class="stat-pill-num" id="statAlbums">-</span>
+            <span class="stat-pill-label">本雲端相簿</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-pill-num" id="statAnnouncements">-</span>
+            <span class="stat-pill-label">則班級公告</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-pill-num" id="statEvents">-</span>
+            <span class="stat-pill-label">項近期活動</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Teacher's Message Card -->
+      <aside class="teacher-card" aria-label="導師的話">
+        <div class="teacher-header">
+          <div id="teacherAvatar" class="teacher-avatar">🌱</div>
+          <div class="teacher-meta">
+            <h3 id="teacherName">導師 老師</h3>
+            <span id="teacherTitle">505 班導師 · 導師的話</span>
+          </div>
+        </div>
+        <p id="teacherMessage" class="teacher-quote">載入中...</p>
+        <div class="teacher-footer">
+          <span>💌 親師合作，陪伴孩子快樂成長</span>
+          <span id="syncModeTag" class="badge badge-green">本機展示中</span>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Section 1: Announcements & Contact Book -->
+  <section id="board" class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="section-label">📌 CLASS BOARD</div>
+          <h2 class="section-title">最新公告與班級聯絡簿</h2>
+          <p class="section-desc">即時掌握班級重要通知、每日回家作業與攜帶物品提醒</p>
+        </div>
+      </div>
+
+      <div class="board-grid">
+        <!-- Announcements -->
+        <div class="panel-card">
+          <div class="panel-header">
+            <h3 class="panel-title">
+              <span class="panel-icon honey">📢</span>
+              <span>最新公告</span>
+            </h3>
+            <span id="announcementCount" class="badge badge-neutral">共 0 則</span>
+          </div>
+
+          <div id="announcementFilters" class="filter-pills"></div>
+          <div id="announcementList" class="announcement-list"></div>
+        </div>
+
+        <!-- Daily Contact Book -->
+        <div class="contact-book-card">
+          <div class="panel-header">
+            <h3 class="panel-title">
+              <span class="panel-icon green">📒</span>
+              <span>每日班級聯絡簿</span>
+            </h3>
+            <span class="badge badge-green">可勾選核對作業</span>
+          </div>
+
+          <div id="contactDateTabs" class="date-tabs"></div>
+          <div id="contactBookBody"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: Google Drive Photo Gallery -->
+  <section id="gallery" class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="section-label">📷 GOOGLE DRIVE ALBUMS</div>
+          <h2 class="section-title">班級活動相簿</h2>
+          <p class="section-desc">直接與 Google 雲端硬碟連動同步，珍藏 505 班的每個精彩瞬間</p>
+        </div>
+        <div class="gallery-toolbar">
+          <button id="refreshGalleryBtn" class="btn btn-outline btn-sm" type="button">🔄 重新同步相簿</button>
+          <a id="openDriveRootBtn" href="https://drive.google.com/drive/u/0/folders/1gT_cqaFtMIncm5S-7OHKWUH0q6wu1z88" target="_blank" rel="noopener noreferrer" class="btn btn-sky btn-sm">
+            ☁️ 開啟雲端資料夾
+          </a>
+        </div>
+      </div>
+
+      <div id="driveErrorAlert" class="empty-state" style="display:none; margin-bottom: 20px;"></div>
+
+      <!-- Album List View -->
+      <div id="albumGrid" class="album-grid"></div>
+
+      <!-- Single Album Photos View -->
+      <div id="albumDetailView" style="display:none;">
+        <div class="album-detail-bar">
+          <div class="album-detail-left">
+            <button id="backToAlbumsBtn" class="btn btn-outline btn-sm" type="button">← 返回所有相簿</button>
+            <div>
+              <h3 id="currentAlbumTitle" style="font-size:1.18rem;">相簿名稱</h3>
+              <p id="currentAlbumDesc" style="font-size:0.86rem; color:var(--ink-secondary);"></p>
+            </div>
+          </div>
+          <div style="display:flex; gap:10px; align-items:center;">
+            <span id="currentAlbumCount" class="badge badge-green">0 張照片</span>
+            <a id="currentAlbumDriveLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-soft btn-sm">☁️ 在 Drive 查看</a>
+          </div>
+        </div>
+        <div id="photoGrid" class="photo-grid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Honor Roll & Student Works -->
+  <section id="honors" class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="section-label">🏆 SHINING STARS</div>
+          <h2 class="section-title">榮譽榜與優秀作品展</h2>
+          <p class="section-desc">為努力發光的孩子們喝采，欣賞同學們用心創作的精彩作品</p>
+        </div>
+        <div class="tab-switch" role="tablist">
+          <button id="tabHonorBtn" class="tab-switch-btn active" type="button" role="tab">🏆 班級榮譽榜</button>
+          <button id="tabWorkBtn" class="tab-switch-btn" type="button" role="tab">🎨 優秀作品展</button>
+        </div>
+      </div>
+
+      <div id="honorGrid" class="honor-grid"></div>
+      <div id="workGrid" class="album-grid" style="display:none;"></div>
+    </div>
+  </section>
+
+  <!-- Section 4: Timetable & Calendar -->
+  <section id="schedule" class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="section-label">📅 SCHEDULE & CALENDAR</div>
+          <h2 class="section-title">班級課表與重要行事曆</h2>
+          <p class="section-desc">自動標示今日課表，並隨時追蹤班級與學校重要日程</p>
+        </div>
+      </div>
+
+      <div class="schedule-grid">
+        <!-- Timetable -->
+        <div class="panel-card">
+          <div class="panel-header">
+            <h3 class="panel-title">
+              <span class="panel-icon sky">🗓️</span>
+              <span>每週班級課表</span>
+            </h3>
+            <span id="todayWeekdayBadge" class="badge badge-sky">今日課表</span>
+          </div>
+          <div class="timetable-wrap">
+            <table id="timetableTable" class="timetable"></table>
+          </div>
+        </div>
+
+        <!-- Calendar -->
+        <div class="panel-card">
+          <div class="panel-header">
+            <h3 class="panel-title">
+              <span class="panel-icon green">📌</span>
+              <span>重要行事曆</span>
+            </h3>
+            <select id="calendarFilter" class="form-control" style="width:auto; padding:6px 12px; font-size:0.85rem;">
+              <option value="all">全部類別</option>
+              <option value="班級活動">班級活動</option>
+              <option value="戶外教學">戶外教學</option>
+              <option value="考試評量">考試評量</option>
+              <option value="休假停課">休假停課</option>
+            </select>
+          </div>
+          <div id="calendarList" class="calendar-list"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 5: Learning Links -->
+  <section id="links" class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="section-label">🔗 LEARNING RESOURCES</div>
+          <h2 class="section-title">常用學習網站與班級資源</h2>
+          <p class="section-desc">精選適合五年級同學自主練習與查詢資料的好用網站</p>
+        </div>
+      </div>
+
+      <div id="linksGrid" class="links-grid"></div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <h3 id="footerTitle">新豐國小 五年五班 班級網頁</h3>
+        <p id="footerSub">用心記錄成長點滴 · 連動 Google Drive 雲端相簿與 Google 試算表後台</p>
+      </div>
+      <div class="footer-links">
+        <a href="#top">回到頂部 ↑</a>
+        <a id="footerDriveLink" href="https://drive.google.com/drive/u/0/folders/1gT_cqaFtMIncm5S-7OHKWUH0q6wu1z88" target="_blank" rel="noopener noreferrer">☁️ Google 雲端相簿</a>
+        <a href="admin.html">🔐 教師後台管理</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Detail Modal (Announcement / Student Work) -->
+  <div id="detailModal" class="modal-overlay" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="detailModalTitle">詳細內容</h3>
+        <button id="detailModalClose" class="modal-close" type="button" aria-label="關閉">✕</button>
+      </div>
+      <div id="detailModalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Photo Lightbox -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true">
+    <div class="lightbox-topbar">
+      <div id="lightboxCounter" class="lightbox-counter">1 / 1</div>
+      <div class="lightbox-actions">
+        <a id="lightboxDriveBtn" href="#" target="_blank" rel="noopener noreferrer" class="lightbox-btn">☁️ 開啟原圖</a>
+        <button id="lightboxClose" class="lightbox-btn" type="button">✕ 關閉</button>
+      </div>
+    </div>
+    <button id="lightboxPrev" class="lightbox-nav lightbox-prev" type="button" aria-label="上一張">‹</button>
+    <div class="lightbox-stage">
+      <img id="lightboxImg" class="lightbox-img" src="" alt="" referrerpolicy="no-referrer">
+    </div>
+    <button id="lightboxNext" class="lightbox-nav lightbox-next" type="button" aria-label="下一張">›</button>
+    <div id="lightboxCaption" class="lightbox-caption"></div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
