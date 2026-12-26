@@ -25,13 +25,13 @@
 
   function getSubjectClass(subject) {
     const s = (subject || "").trim();
-    if (/國語|閱讀|寫作|本土/.test(s)) return "subj-chinese";
+    if (/國語|閱讀|寫作|本土|鄉土/.test(s)) return "subj-chinese";
     if (/數學/.test(s)) return "subj-math";
     if (/英語|英文/.test(s)) return "subj-english";
     if (/自然|資訊|科技/.test(s)) return "subj-science";
     if (/社會/.test(s)) return "subj-social";
     if (/體育|健康/.test(s)) return "subj-pe";
-    if (/美勞|音樂|藝術|表演/.test(s)) return "subj-art";
+    if (/美術|美勞|音樂|藝術|表演/.test(s)) return "subj-art";
     return "";
   }
 

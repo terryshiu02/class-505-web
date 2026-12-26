@@ -86,10 +86,22 @@
           }
         });
         migratedRaw = migratedRaw.split("drive.google.com/drive/u/0/folders/").join("drive.google.com/drive/folders/");
-        if (migratedRaw !== raw) {
-          localStorage.setItem(LS_DATA_KEY, migratedRaw);
-        }
         const parsed = JSON.parse(migratedRaw);
+        let dirty = migratedRaw !== raw;
+        // 自動將舊版範例課表升級為 115 學年度五信正式課表
+        if (
+          Array.isArray(parsed.timetable) &&
+          parsed.timetable[0] &&
+          parsed.timetable[0].mon === "國語" &&
+          parsed.timetable[4] &&
+          parsed.timetable[4].time === "13:30-14:10"
+        ) {
+          parsed.timetable = deepClone(window.CLASS_CONFIG.DEFAULT_DATA.timetable);
+          dirty = true;
+        }
+        if (dirty) {
+          saveLocalStore(parsed);
+        }
         return Object.assign(deepClone(window.CLASS_CONFIG.DEFAULT_DATA), parsed);
       }
     } catch (e) {

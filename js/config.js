@@ -206,13 +206,13 @@
       ],
 
       timetable: [
-        { period: "第一節", time: "08:40-09:20", mon: "國語", tue: "數學", wed: "國語", thu: "數學", fri: "國語" },
-        { period: "第二節", time: "09:30-10:10", mon: "數學", tue: "國語", wed: "自然", thu: "英語", fri: "數學" },
-        { period: "第三節", time: "10:30-11:10", mon: "英語", tue: "社會", wed: "自然", thu: "國語", fri: "體育" },
-        { period: "第四節", time: "11:20-12:00", mon: "社會", tue: "美勞", wed: "資訊", thu: "音樂", fri: "綜合" },
-        { period: "第五節", time: "13:30-14:10", mon: "自然", tue: "美勞", wed: "", thu: "社會", fri: "閱讀" },
-        { period: "第六節", time: "14:20-15:00", mon: "體育", tue: "本土語", wed: "", thu: "綜合", fri: "班會" },
-        { period: "第七節", time: "15:10-15:50", mon: "綜合", tue: "彈性", wed: "", thu: "彈性", fri: "" }
+        { period: "第一節", time: "08:40-09:20", mon: "社會", tue: "體育", wed: "國語", thu: "自然", fri: "社會" },
+        { period: "第二節", time: "09:30-10:10", mon: "數學", tue: "國語", wed: "數學", thu: "英語", fri: "國語" },
+        { period: "第三節", time: "10:30-11:10", mon: "國語", tue: "數學", wed: "英語", thu: "數學", fri: "音樂" },
+        { period: "第四節", time: "11:20-12:00", mon: "美術", tue: "數學", wed: "社會", thu: "國語", fri: "英語" },
+        { period: "第五節", time: "13:20-14:00", mon: "自然", tue: "綜合", wed: "", thu: "鄉土", fri: "數學" },
+        { period: "第六節", time: "14:10-14:50", mon: "自然", tue: "綜合", wed: "", thu: "資訊", fri: "體育" },
+        { period: "第七節", time: "15:05-15:45", mon: "健康", tue: "音樂", wed: "", thu: "主題", fri: "閱讀" }
       ],
 
       calendar: [
