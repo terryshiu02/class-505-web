@@ -72,11 +72,24 @@
   }
 
   // ---------- Local Demo Store ----------
+  const LEGACY_DRIVE_IDS = ["1gT_cqaFtMIncm5S-7OHKWUH0q6wu1z88"];
+
   function loadLocalStore() {
     try {
       const raw = localStorage.getItem(LS_DATA_KEY);
       if (raw) {
-        const parsed = JSON.parse(raw);
+        let migratedRaw = raw;
+        const currentDefaultId = window.CLASS_CONFIG.DEFAULT_DRIVE_FOLDER_ID;
+        LEGACY_DRIVE_IDS.forEach((oldId) => {
+          if (oldId && oldId !== currentDefaultId && migratedRaw.includes(oldId)) {
+            migratedRaw = migratedRaw.split(oldId).join(currentDefaultId);
+          }
+        });
+        migratedRaw = migratedRaw.split("drive.google.com/drive/u/0/folders/").join("drive.google.com/drive/folders/");
+        if (migratedRaw !== raw) {
+          localStorage.setItem(LS_DATA_KEY, migratedRaw);
+        }
+        const parsed = JSON.parse(migratedRaw);
         return Object.assign(deepClone(window.CLASS_CONFIG.DEFAULT_DATA), parsed);
       }
     } catch (e) {
@@ -348,7 +361,7 @@
       const newFolder = {
         folderId: "demo-album-" + Date.now(),
         folderName: cleanName,
-        driveUrl: `https://drive.google.com/drive/u/0/folders/${local.settings.driveFolderId}`,
+        driveUrl: `https://drive.google.com/drive/folders/${local.settings.driveFolderId}`,
         updatedAt: new Date().toISOString().slice(0, 10),
         photos: []
       };

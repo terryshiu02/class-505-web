@@ -89,7 +89,7 @@
     const className = s.className || "五年五班";
     const code = s.classCode || "505";
     const year = s.academicYear || "115學年度";
-    const driveRootUrl = `https://drive.google.com/drive/u/0/folders/${ClassAPI.extractDriveId(s.driveFolderId || CLASS_CONFIG.DEFAULT_DRIVE_FOLDER_ID)}`;
+    const driveRootUrl = `https://drive.google.com/drive/folders/${ClassAPI.extractDriveId(s.driveFolderId || CLASS_CONFIG.DEFAULT_DRIVE_FOLDER_ID)}`;
 
     document.title = `${school} ${code} 班級網頁`;
     document.getElementById("navBrandCode").textContent = code;

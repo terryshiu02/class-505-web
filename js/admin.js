@@ -136,7 +136,7 @@
     document.getElementById("dashStatHonors").textContent = (d.honors || []).length + (d.works || []).length;
 
     const rootId = ClassAPI.extractDriveId(d.settings.driveFolderId || CLASS_CONFIG.DEFAULT_DRIVE_FOLDER_ID);
-    const rootUrl = `https://drive.google.com/drive/u/0/folders/${rootId}`;
+    const rootUrl = `https://drive.google.com/drive/folders/${rootId}`;
     const infoEl = document.getElementById("dashConnectionInfo");
 
     if (d.mode === "cloud") {

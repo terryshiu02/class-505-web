@@ -34,9 +34,9 @@
 
     /**
      * 您的預設 Google Drive 相簿主資料夾 ID
-     * 對應網址：https://drive.google.com/drive/u/0/folders/1gT_cqaFtMIncm5S-7OHKWUH0q6wu1z88
+     * 對應網址：https://drive.google.com/drive/folders/1D2_pVGxUd02Rmx6_GaTYcm0iuitmzGHT
      */
-    DEFAULT_DRIVE_FOLDER_ID: "1gT_cqaFtMIncm5S-7OHKWUH0q6wu1z88",
+    DEFAULT_DRIVE_FOLDER_ID: "1D2_pVGxUd02Rmx6_GaTYcm0iuitmzGHT",
 
     /**
      * 本機展示模式預設後台密碼（正式上線請至後台「基本設定」修改）
@@ -59,7 +59,7 @@
         teacherAvatar: "🌱",
         teacherMessage:
           "親愛的 505 家長與小朋友們：\n\n歡迎來到我們的班級網頁！這裡會定期更新最新公告、每日聯絡簿、課表行事曆，以及連動 Google 雲端硬碟的班級相簿。\n\n希望透過這個溫馨的小空間，讓親師溝通更即時，也一起收藏孩子們在高年級的珍貴回憶！",
-        driveFolderId: "1gT_cqaFtMIncm5S-7OHKWUH0q6wu1z88",
+        driveFolderId: "1D2_pVGxUd02Rmx6_GaTYcm0iuitmzGHT",
         extraDriveFolderIds: ""
       },
 
@@ -297,7 +297,7 @@
         {
           id: "lnk-6",
           title: "班級 Google 雲端相簿",
-          url: "https://drive.google.com/drive/u/0/folders/1gT_cqaFtMIncm5S-7OHKWUH0q6wu1z88",
+          url: "https://drive.google.com/drive/folders/1D2_pVGxUd02Rmx6_GaTYcm0iuitmzGHT",
           icon: "📷",
           category: "班級資源",
           description: "直接開啟 505 班專屬 Google Drive 相簿資料夾"
@@ -336,7 +336,7 @@
         {
           folderId: "demo-album-1",
           folderName: "2026 秋季運動會精彩花絮",
-          driveUrl: "https://drive.google.com/drive/u/0/folders/1gT_cqaFtMIncm5S-7OHKWUH0q6wu1z88",
+          driveUrl: "https://drive.google.com/drive/folders/1D2_pVGxUd02Rmx6_GaTYcm0iuitmzGHT",
           updatedAt: "2026-12-20",
           photos: [
             {
@@ -344,7 +344,7 @@
               name: "大隊接力起跑瞬間.jpg",
               thumbnailUrl: makeIllustration("#E6F3EC", "#D4EBF8", "🏃", "大隊接力起跑瞬間", "展示照片 1 · 連線 GAS 後自動讀取您的 Drive"),
               fullUrl: makeIllustration("#E6F3EC", "#D4EBF8", "🏃", "大隊接力起跑瞬間", "展示照片 1 · 連線 GAS 後自動讀取您的 Drive"),
-              viewUrl: "https://drive.google.com/drive/u/0/folders/1gT_cqaFtMIncm5S-7OHKWUH0q6wu1z88",
+              viewUrl: "https://drive.google.com/drive/folders/1D2_pVGxUd02Rmx6_GaTYcm0iuitmzGHT",
               dateCreated: "2026-12-20"
             },
             {
@@ -352,7 +352,7 @@
               name: "趣味競賽合作無間.jpg",
               thumbnailUrl: makeIllustration("#FDF4E3", "#E6F3EC", "🎉", "趣味競賽合作無間", "展示照片 2 · 支援大圖燈箱與鍵盤左右切換"),
               fullUrl: makeIllustration("#FDF4E3", "#E6F3EC", "🎉", "趣味競賽合作無間", "展示照片 2 · 支援大圖燈箱與鍵盤左右切換"),
-              viewUrl: "https://drive.google.com/drive/u/0/folders/1gT_cqaFtMIncm5S-7OHKWUH0q6wu1z88",
+              viewUrl: "https://drive.google.com/drive/folders/1D2_pVGxUd02Rmx6_GaTYcm0iuitmzGHT",
               dateCreated: "2026-12-20"
             },
             {
@@ -360,7 +360,7 @@
               name: "505 全班大合照.jpg",
               thumbnailUrl: makeIllustration("#EAF4FC", "#FDF4E3", "📸", "505 全班大合照", "展示照片 3 · 可在後台自訂相簿封面與隱藏相簿"),
               fullUrl: makeIllustration("#EAF4FC", "#FDF4E3", "📸", "505 全班大合照", "展示照片 3 · 可在後台自訂相簿封面與隱藏相簿"),
-              viewUrl: "https://drive.google.com/drive/u/0/folders/1gT_cqaFtMIncm5S-7OHKWUH0q6wu1z88",
+              viewUrl: "https://drive.google.com/drive/folders/1D2_pVGxUd02Rmx6_GaTYcm0iuitmzGHT",
               dateCreated: "2026-12-20"
             }
           ]
@@ -368,7 +368,7 @@
         {
           folderId: "demo-album-2",
           folderName: "自然課生態觀察與實驗日",
-          driveUrl: "https://drive.google.com/drive/u/0/folders/1gT_cqaFtMIncm5S-7OHKWUH0q6wu1z88",
+          driveUrl: "https://drive.google.com/drive/folders/1D2_pVGxUd02Rmx6_GaTYcm0iuitmzGHT",
           updatedAt: "2026-12-14",
           photos: [
             {
@@ -376,7 +376,7 @@
               name: "顯微鏡葉片觀察.jpg",
               thumbnailUrl: makeIllustration("#E7F5EE", "#F3EFE6", "🔬", "顯微鏡葉片觀察", "自然探索相簿範例 1"),
               fullUrl: makeIllustration("#E7F5EE", "#F3EFE6", "🔬", "顯微鏡葉片觀察", "自然探索相簿範例 1"),
-              viewUrl: "https://drive.google.com/drive/u/0/folders/1gT_cqaFtMIncm5S-7OHKWUH0q6wu1z88",
+              viewUrl: "https://drive.google.com/drive/folders/1D2_pVGxUd02Rmx6_GaTYcm0iuitmzGHT",
               dateCreated: "2026-12-14"
             },
             {
@@ -384,7 +384,7 @@
               name: "校園植物寫生紀錄.jpg",
               thumbnailUrl: makeIllustration("#F2F8E9", "#EBF4FC", "🌿", "校園植物寫生紀錄", "自然探索相簿範例 2"),
               fullUrl: makeIllustration("#F2F8E9", "#EBF4FC", "🌿", "校園植物寫生紀錄", "自然探索相簿範例 2"),
-              viewUrl: "https://drive.google.com/drive/u/0/folders/1gT_cqaFtMIncm5S-7OHKWUH0q6wu1z88",
+              viewUrl: "https://drive.google.com/drive/folders/1D2_pVGxUd02Rmx6_GaTYcm0iuitmzGHT",
               dateCreated: "2026-12-14"
             }
           ]
@@ -392,7 +392,7 @@
         {
           folderId: "demo-album-3",
           folderName: "班級閱讀角與美勞作品展",
-          driveUrl: "https://drive.google.com/drive/u/0/folders/1gT_cqaFtMIncm5S-7OHKWUH0q6wu1z88",
+          driveUrl: "https://drive.google.com/drive/folders/1D2_pVGxUd02Rmx6_GaTYcm0iuitmzGHT",
           updatedAt: "2026-12-08",
           photos: [
             {
@@ -400,7 +400,7 @@
               name: "午間靜心閱讀時光.jpg",
               thumbnailUrl: makeIllustration("#FEF6E4", "#FDEEE9", "📖", "午間靜心閱讀時光", "閱讀與美勞相簿範例 1"),
               fullUrl: makeIllustration("#FEF6E4", "#FDEEE9", "📖", "午間靜心閱讀時光", "閱讀與美勞相簿範例 1"),
-              viewUrl: "https://drive.google.com/drive/u/0/folders/1gT_cqaFtMIncm5S-7OHKWUH0q6wu1z88",
+              viewUrl: "https://drive.google.com/drive/folders/1D2_pVGxUd02Rmx6_GaTYcm0iuitmzGHT",
               dateCreated: "2026-12-08"
             },
             {
@@ -408,7 +408,7 @@
               name: "冬日彩繪卡片創作.jpg",
               thumbnailUrl: makeIllustration("#F0EFFA", "#EAF4FC", "🖌️", "冬日彩繪卡片創作", "閱讀與美勞相簿範例 2"),
               fullUrl: makeIllustration("#F0EFFA", "#EAF4FC", "🖌️", "冬日彩繪卡片創作", "閱讀與美勞相簿範例 2"),
-              viewUrl: "https://drive.google.com/drive/u/0/folders/1gT_cqaFtMIncm5S-7OHKWUH0q6wu1z88",
+              viewUrl: "https://drive.google.com/drive/folders/1D2_pVGxUd02Rmx6_GaTYcm0iuitmzGHT",
               dateCreated: "2026-12-08"
             }
           ]

@@ -18,7 +18,7 @@
  */
 
 var API_VERSION = "1.0.0";
-var DEFAULT_DRIVE_FOLDER_ID = "1gT_cqaFtMIncm5S-7OHKWUH0q6wu1z88";
+var DEFAULT_DRIVE_FOLDER_ID = "1D2_pVGxUd02Rmx6_GaTYcm0iuitmzGHT";
 var DEFAULT_ADMIN_PASSWORD = "505admin";
 var DB_SHEET_NAME = "ClassDB";
 var ALBUM_CACHE_KEY = "CLASS505_ALBUMS_CACHE_V1";
@@ -585,7 +585,7 @@ function getDefaultSeedData() {
       {
         id: "lnk-4",
         title: "班級 Google 雲端相簿",
-        url: "https://drive.google.com/drive/u/0/folders/" + DEFAULT_DRIVE_FOLDER_ID,
+        url: "https://drive.google.com/drive/folders/" + DEFAULT_DRIVE_FOLDER_ID,
         icon: "📷",
         category: "班級資源",
         description: "直接開啟 505 班專屬 Google Drive 相簿資料夾"
