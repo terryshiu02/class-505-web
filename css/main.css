@@ -984,95 +984,6 @@
 /* ==========================================================================
    Timetable & Calendar
    ========================================================================== */
-.poster-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 24px;
-  margin-bottom: 28px;
-}
-
-.poster-grid:empty {
-  display: none;
-}
-
-.poster-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  padding: 18px 20px 20px;
-  box-shadow: var(--shadow-sm);
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  transition: var(--transition);
-}
-
-.poster-card:hover {
-  border-color: var(--primary-border);
-  box-shadow: var(--shadow-md);
-}
-
-.poster-card-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-
-.poster-card-title {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 1.08rem;
-  font-weight: 700;
-}
-
-.poster-card-actions {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.poster-frame {
-  position: relative;
-  border-radius: var(--radius-md);
-  overflow: hidden;
-  background: var(--bg-cream);
-  border: 1px solid var(--border);
-  cursor: zoom-in;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 8px;
-}
-
-.poster-frame img {
-  width: 100%;
-  max-height: 540px;
-  object-fit: contain;
-  border-radius: var(--radius-sm);
-  transition: transform 0.3s ease;
-}
-
-.poster-frame:hover img {
-  transform: scale(1.015);
-}
-
-.poster-zoom-hint {
-  position: absolute;
-  right: 14px;
-  bottom: 14px;
-  padding: 5px 12px;
-  border-radius: var(--radius-pill);
-  background: rgba(34, 45, 40, 0.75);
-  color: #FFFFFF;
-  font-size: 0.78rem;
-  font-weight: 600;
-  backdrop-filter: blur(4px);
-  pointer-events: none;
-}
-
 .schedule-grid {
   display: grid;
   grid-template-columns: 1.35fr 0.95fr;
@@ -1307,7 +1218,6 @@
 @media (max-width: 960px) {
   .hero-grid,
   .board-grid,
-  .poster-grid,
   .schedule-grid {
     grid-template-columns: 1fr;
   }

@@ -853,10 +853,6 @@
 
   // ---------- 6. Timetable & Calendar ----------
   function renderScheduleSection() {
-    const s = state.data.settings || {};
-    document.getElementById("setTimetableImageUrl").value = s.timetableImageUrl || "";
-    document.getElementById("setCalendarImageUrl").value = s.calendarImageUrl || "";
-
     const rows = state.data.timetable || [];
     const table = document.getElementById("adminTimetableEditor");
     table.innerHTML = `
@@ -1277,49 +1273,6 @@
     document.getElementById("addWorkBtn").addEventListener("click", () => openWorkForm(null));
 
     // Timetable & Calendar
-    function bindPosterUpload(btnId, fileInputId, targetUrlInputId, prefixName) {
-      const btn = document.getElementById(btnId);
-      const fileIn = document.getElementById(fileInputId);
-      const urlIn = document.getElementById(targetUrlInputId);
-      btn.addEventListener("click", () => fileIn.click());
-      fileIn.addEventListener("change", async () => {
-        const f = fileIn.files && fileIn.files[0];
-        if (!f) return;
-        try {
-          showToast("正在處理並上傳海報圖片...", "info");
-          const comp = await ClassAPI.compressImageFile(f, 1800, 0.88);
-          const rootId = ClassAPI.extractDriveId(state.data.settings.driveFolderId || CLASS_CONFIG.DEFAULT_DRIVE_FOLDER_ID);
-          const targetFolder = (state.data.albums[0] && state.data.albums[0].folderId) || rootId;
-          const res = await ClassAPI.uploadPhotoToDrive({
-            folderId: targetFolder,
-            fileName: `${prefixName}_${comp.fileName}`,
-            mimeType: comp.mimeType,
-            base64Data: comp.base64Data,
-            dataUrl: comp.dataUrl
-          });
-          urlIn.value = (res.photo && res.photo.fullUrl) || (res.photo && res.photo.thumbnailUrl) || comp.dataUrl;
-          showToast("海報圖片已上傳！請點選「儲存海報圖片」套用。", "success");
-        } catch (err) {
-          showToast("圖片上傳失敗：" + err.message, "error");
-        } finally {
-          fileIn.value = "";
-        }
-      });
-    }
-
-    bindPosterUpload("uploadTimetableImgBtn", "uploadTimetableFileInput", "setTimetableImageUrl", "課表海報");
-    bindPosterUpload("uploadCalendarImgBtn", "uploadCalendarFileInput", "setCalendarImageUrl", "行事曆海報");
-
-    document.getElementById("saveSchedulePostersBtn").addEventListener("click", async () => {
-      await saveSettingsPatch(
-        {
-          timetableImageUrl: document.getElementById("setTimetableImageUrl").value.trim(),
-          calendarImageUrl: document.getElementById("setCalendarImageUrl").value.trim()
-        },
-        "已儲存課表與行事曆海報圖片！"
-      );
-    });
-
     document.getElementById("addPeriodRowBtn").addEventListener("click", () => {
       state.data.timetable.push({ period: `第${state.data.timetable.length + 1}節`, time: "", mon: "", tue: "", wed: "", thu: "", fri: "" });
       renderScheduleSection();

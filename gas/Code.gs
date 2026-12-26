@@ -510,9 +510,7 @@ function getDefaultSeedData() {
       teacherAvatar: "🌱",
       teacherMessage: "親愛的 505 家長與小朋友們：\n\n歡迎來到我們的班級網頁！這裡會定期更新最新公告、每日聯絡簿、課表行事曆，以及連動 Google 雲端硬碟的班級相簿。\n\n希望透過這個溫馨的小空間，讓親師溝通更即時，也一起收藏孩子們在高年級的珍貴回憶！",
       driveFolderId: DEFAULT_DRIVE_FOLDER_ID,
-      extraDriveFolderIds: "",
-      timetableImageUrl: "images/timetable-115-1.jpg",
-      calendarImageUrl: "images/calendar-115-1.jpg"
+      extraDriveFolderIds: ""
     },
     announcements: [
       {

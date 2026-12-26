@@ -77,7 +77,6 @@
     renderAlbums(d.albums || [], d.driveError);
     renderHonors(d.honors || []);
     renderWorks(d.works || []);
-    renderSchedulePosters(d.settings || {});
     renderTimetable(d.timetable || []);
     renderCalendar(d.calendar || []);
     renderLinks(d.links || []);
@@ -535,75 +534,6 @@
   }
 
   // ---------- Timetable & Calendar ----------
-  function renderSchedulePosters(settings) {
-    const container = document.getElementById("schedulePosters");
-    if (!container) return;
-
-    const items = [];
-    const ttUrl = ClassAPI.normalizeImageUrl(settings.timetableImageUrl || "", 1800);
-    const calUrl = ClassAPI.normalizeImageUrl(settings.calendarImageUrl || "", 1800);
-
-    if (ttUrl) {
-      items.push({
-        icon: "🎨",
-        title: "五信課表（插畫海報版）",
-        downloadName: "新豐國小115學年度_五信課表.jpg",
-        url: ttUrl
-      });
-    }
-    if (calUrl) {
-      items.push({
-        icon: "📅",
-        title: "重要行事曆（插畫海報版）",
-        downloadName: "新豐國小115學年度第一學期_重要行事曆.jpg",
-        url: calUrl
-      });
-    }
-
-    if (!items.length) {
-      container.innerHTML = "";
-      return;
-    }
-
-    const lightboxList = items.map((it) => ({
-      id: "",
-      name: it.title,
-      thumbnailUrl: it.url,
-      fullUrl: it.url,
-      viewUrl: it.url,
-      dateCreated: settings.academicYear || "115學年度"
-    }));
-
-    container.innerHTML = items
-      .map(
-        (it, idx) => `
-          <article class="poster-card">
-            <div class="poster-card-head">
-              <h3 class="poster-card-title">
-                <span>${it.icon}</span>
-                <span>${escapeHtml(it.title)}</span>
-              </h3>
-              <div class="poster-card-actions">
-                <button type="button" class="btn btn-soft btn-sm poster-zoom-btn" data-idx="${idx}">🔍 放大檢視</button>
-                <a href="${escapeHtml(it.url)}" download="${escapeHtml(it.downloadName)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">⬇️ 下載圖片</a>
-              </div>
-            </div>
-            <div class="poster-frame" data-idx="${idx}">
-              <img src="${escapeHtml(it.url)}" alt="${escapeHtml(it.title)}" loading="lazy" referrerpolicy="no-referrer">
-              <span class="poster-zoom-hint">🔍 點擊放大檢視</span>
-            </div>
-          </article>
-        `
-      )
-      .join("");
-
-    container.querySelectorAll(".poster-frame, .poster-zoom-btn").forEach((el) => {
-      el.addEventListener("click", () => {
-        openLightbox(lightboxList, Number(el.dataset.idx) || 0);
-      });
-    });
-  }
-
   function renderTimetable(rows) {
     const todayJs = new Date().getDay(); // 1=Mon ... 5=Fri
     const dayKeys = ["mon", "tue", "wed", "thu", "fri"];

@@ -99,17 +99,6 @@
           parsed.timetable = deepClone(window.CLASS_CONFIG.DEFAULT_DATA.timetable);
           dirty = true;
         }
-        // 自動補齊新版插畫版課表與行事曆海報預設圖片
-        if (parsed.settings) {
-          if (parsed.settings.timetableImageUrl === undefined) {
-            parsed.settings.timetableImageUrl = window.CLASS_CONFIG.DEFAULT_DATA.settings.timetableImageUrl;
-            dirty = true;
-          }
-          if (parsed.settings.calendarImageUrl === undefined) {
-            parsed.settings.calendarImageUrl = window.CLASS_CONFIG.DEFAULT_DATA.settings.calendarImageUrl;
-            dirty = true;
-          }
-        }
         // 自動將舊版範例行事曆升級為新豐國小 115 學年度第一學期正式行事曆
         if (
           Array.isArray(parsed.calendar) &&
