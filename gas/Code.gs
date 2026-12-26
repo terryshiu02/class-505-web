@@ -510,7 +510,9 @@ function getDefaultSeedData() {
       teacherAvatar: "🌱",
       teacherMessage: "親愛的 505 家長與小朋友們：\n\n歡迎來到我們的班級網頁！這裡會定期更新最新公告、每日聯絡簿、課表行事曆，以及連動 Google 雲端硬碟的班級相簿。\n\n希望透過這個溫馨的小空間，讓親師溝通更即時，也一起收藏孩子們在高年級的珍貴回憶！",
       driveFolderId: DEFAULT_DRIVE_FOLDER_ID,
-      extraDriveFolderIds: ""
+      extraDriveFolderIds: "",
+      timetableImageUrl: "images/timetable-115-1.jpg",
+      calendarImageUrl: "images/calendar-115-1.jpg"
     },
     announcements: [
       {
@@ -556,7 +558,50 @@ function getDefaultSeedData() {
       { period: "第六節", time: "14:10-14:50", mon: "自然", tue: "綜合", wed: "", thu: "資訊", fri: "體育" },
       { period: "第七節", time: "15:05-15:45", mon: "健康", tue: "音樂", wed: "", thu: "主題", fri: "閱讀" }
     ],
-    calendar: [],
+    calendar: [
+      {
+        id: "cal-115-1",
+        date: "2026-12-21",
+        title: "班際拔河競賽（三至六年級）",
+        category: "班級活動",
+        description: "12/21（一）～ 12/28（一）三至六年級班際拔河競賽"
+      },
+      {
+        id: "cal-115-2",
+        date: "2026-12-25",
+        title: "行憲紀念日放假",
+        category: "休假停課",
+        description: "國定紀念日放假一天（星期五）"
+      },
+      {
+        id: "cal-115-3",
+        date: "2027-01-01",
+        title: "元旦放假",
+        category: "休假停課",
+        description: "開國紀念日，全校放假一天（星期五）"
+      },
+      {
+        id: "cal-115-4",
+        date: "2027-01-06",
+        title: "查閱作文簿",
+        category: "班級活動",
+        description: "學校定期查閱學生作文簿（星期三）"
+      },
+      {
+        id: "cal-115-5",
+        date: "2027-01-13",
+        title: "第二次學習效果評量",
+        category: "考試評量",
+        description: "1/13（三）～ 1/14（四）第一學期第二次定期評量"
+      },
+      {
+        id: "cal-115-6",
+        date: "2027-01-20",
+        title: "休業式（中午 12:00 放學）",
+        category: "班級活動",
+        description: "115學年度第一學期休業式，中午 12:00 放學（星期三）"
+      }
+    ],
     links: [
       {
         id: "lnk-1",

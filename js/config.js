@@ -60,7 +60,9 @@
         teacherMessage:
           "親愛的 505 家長與小朋友們：\n\n歡迎來到我們的班級網頁！這裡會定期更新最新公告、每日聯絡簿、課表行事曆，以及連動 Google 雲端硬碟的班級相簿。\n\n希望透過這個溫馨的小空間，讓親師溝通更即時，也一起收藏孩子們在高年級的珍貴回憶！",
         driveFolderId: "1D2_pVGxUd02Rmx6_GaTYcm0iuitmzGHT",
-        extraDriveFolderIds: ""
+        extraDriveFolderIds: "",
+        timetableImageUrl: "images/timetable-115-1.jpg",
+        calendarImageUrl: "images/calendar-115-1.jpg"
       },
 
       announcements: [
@@ -217,39 +219,46 @@
 
       calendar: [
         {
-          id: "cal-1",
-          date: "2026-12-25",
-          title: "班級歲末感恩同樂會",
+          id: "cal-115-1",
+          date: "2026-12-21",
+          title: "班際拔河競賽（三至六年級）",
           category: "班級活動",
-          description: "交換手寫祝福小卡、才藝分享與班級大合照"
+          description: "12/21（一）～ 12/28（一）三至六年級班際拔河競賽"
         },
         {
-          id: "cal-2",
-          date: "2027-01-01",
-          title: "元旦放假一天",
+          id: "cal-115-2",
+          date: "2026-12-25",
+          title: "行憲紀念日放假",
           category: "休假停課",
-          description: "國定假日，全校停課一天"
+          description: "國定紀念日放假一天（星期五）"
         },
         {
-          id: "cal-3",
-          date: "2027-01-08",
-          title: "五年級校外教學日",
-          category: "戶外教學",
-          description: "自然科學探索之旅，請準時於 7:50 到校"
+          id: "cal-115-3",
+          date: "2027-01-01",
+          title: "元旦放假",
+          category: "休假停課",
+          description: "開國紀念日，全校放假一天（星期五）"
         },
         {
-          id: "cal-4",
-          date: "2027-01-14",
-          title: "期末定期評量（國、自、英）",
+          id: "cal-115-4",
+          date: "2027-01-06",
+          title: "查閱作文簿",
+          category: "班級活動",
+          description: "學校定期查閱學生作文簿（星期三）"
+        },
+        {
+          id: "cal-115-5",
+          date: "2027-01-13",
+          title: "第二次學習效果評量",
           category: "考試評量",
-          description: "上午進行期末評量，下午照常上課"
+          description: "1/13（三）～ 1/14（四）第一學期第二次定期評量"
         },
         {
-          id: "cal-5",
-          date: "2027-01-15",
-          title: "期末定期評量（數、社）",
-          category: "考試評量",
-          description: "評量結束後進行學期作品整理"
+          id: "cal-115-6",
+          date: "2027-01-20",
+          title: "休業式（中午 12:00 放學）",
+          category: "班級活動",
+          description: "115學年度第一學期休業式，中午 12:00 放學（星期三）"
         }
       ],
 
