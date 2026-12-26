@@ -109,6 +109,21 @@
           parsed.calendar = deepClone(window.CLASS_CONFIG.DEFAULT_DATA.calendar);
           dirty = true;
         }
+        // 自動合併程式碼中新加入的正式聯絡簿項目（已同步過的 ID 不重複寫入，保留後台編輯/刪除彈性）
+        if (Array.isArray(parsed.contactBooks)) {
+          const synced = new Set(parsed._syncedContactIds || ["cb-1", "cb-2", "cb-3"]);
+          const defaultCbs = window.CLASS_CONFIG.DEFAULT_DATA.contactBooks || [];
+          defaultCbs.forEach((defCb) => {
+            if (defCb && defCb.id && !synced.has(defCb.id)) {
+              if (!parsed.contactBooks.some((c) => c.id === defCb.id || c.date === defCb.date)) {
+                parsed.contactBooks.unshift(deepClone(defCb));
+              }
+              synced.add(defCb.id);
+              dirty = true;
+            }
+          });
+          parsed._syncedContactIds = Array.from(synced);
+        }
         if (dirty) {
           saveLocalStore(parsed);
         }

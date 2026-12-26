@@ -524,16 +524,15 @@ function getDefaultSeedData() {
     ],
     contactBooks: [
       {
-        id: "cb-1",
-        date: Utilities.formatDate(new Date(), "Asia/Taipei", "yyyy-MM-dd"),
-        weekday: "今日",
+        id: "cb-20261228",
+        date: "2026-12-28",
+        weekday: "星期一",
         homework: [
-          "預習國語新課文並查生字語詞",
-          "完成數學習作今日進度",
-          "課外閱讀 20 分鐘"
+          "數習100、101",
+          "乙本68-70"
         ],
-        bringItems: "水壺、抹布、個人文具",
-        teacherNote: "請提醒孩子早睡早起，每天準時到校喔！"
+        bringItems: "",
+        teacherNote: ""
       }
     ],
     honors: [

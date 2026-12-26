@@ -104,6 +104,17 @@
 
       contactBooks: [
         {
+          id: "cb-20261228",
+          date: "2026-12-28",
+          weekday: "星期一",
+          homework: [
+            "數習100、101",
+            "乙本68-70"
+          ],
+          bringItems: "",
+          teacherNote: ""
+        },
+        {
           id: "cb-1",
           date: "2026-12-23",
           weekday: "星期三",
