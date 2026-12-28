@@ -119,9 +119,16 @@
           parsed.calendar = deepClone(window.CLASS_CONFIG.DEFAULT_DATA.calendar);
           dirty = true;
         }
-        // 自動合併或升級程式碼中更新的正式聯絡簿項目（支援 syncRev 版本號更新既有日期）
+        // 自動移除 2026-12-23（含）以前的舊展示聯絡簿，並同步新增/更新的正式聯絡簿項目
         if (Array.isArray(parsed.contactBooks)) {
-          const synced = new Set(parsed._syncedContactIds || ["cb-1", "cb-2", "cb-3"]);
+          const beforeLen = parsed.contactBooks.length;
+          parsed.contactBooks = parsed.contactBooks.filter(
+            (c) => c && !["cb-1", "cb-2", "cb-3"].includes(c.id) && String(c.date || "") > "2026-12-23"
+          );
+          if (parsed.contactBooks.length !== beforeLen) {
+            dirty = true;
+          }
+          const synced = new Set(parsed._syncedContactIds || []);
           const defaultCbs = window.CLASS_CONFIG.DEFAULT_DATA.contactBooks || [];
           defaultCbs.forEach((defCb) => {
             if (!defCb || !defCb.id) return;
