@@ -88,6 +88,16 @@
         migratedRaw = migratedRaw.split("drive.google.com/drive/u/0/folders/").join("drive.google.com/drive/folders/");
         const parsed = JSON.parse(migratedRaw);
         let dirty = migratedRaw !== raw;
+        // 確保 settings 自動補齊新增的預設欄位（例如首頁倒數計時器）
+        if (parsed.settings) {
+          const defSettings = deepClone(window.CLASS_CONFIG.DEFAULT_DATA.settings);
+          Object.keys(defSettings).forEach((k) => {
+            if (parsed.settings[k] === undefined) {
+              parsed.settings[k] = defSettings[k];
+              dirty = true;
+            }
+          });
+        }
         // 自動將舊版範例課表升級為 115 學年度五信正式課表
         if (
           Array.isArray(parsed.timetable) &&

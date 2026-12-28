@@ -93,6 +93,44 @@
         </div>
       </aside>
     </div>
+
+    <!-- Homepage Countdown Timer Widget -->
+    <div class="container">
+      <div id="countdownBanner" class="countdown-banner" aria-live="polite">
+        <div class="countdown-info">
+          <div class="countdown-kicker">⏳ 重要日程倒數</div>
+          <div class="countdown-heading">
+            <h2 id="cdTitle" class="countdown-title">期末考</h2>
+            <span id="cdTargetBadge" class="countdown-target-badge">📅 1/13（三）08:40</span>
+          </div>
+          <p id="cdNote" class="countdown-note">每天複習一點點，穩扎穩打充滿信心！</p>
+        </div>
+
+        <div id="cdBoxes" class="countdown-boxes">
+          <div class="cd-unit">
+            <span id="cdDays" class="cd-num">--</span>
+            <span class="cd-label">天</span>
+          </div>
+          <span class="cd-sep">:</span>
+          <div class="cd-unit">
+            <span id="cdHours" class="cd-num">--</span>
+            <span class="cd-label">時</span>
+          </div>
+          <span class="cd-sep">:</span>
+          <div class="cd-unit">
+            <span id="cdMins" class="cd-num">--</span>
+            <span class="cd-label">分</span>
+          </div>
+          <span class="cd-sep">:</span>
+          <div class="cd-unit cd-unit-sec">
+            <span id="cdSecs" class="cd-num">--</span>
+            <span class="cd-label">秒</span>
+          </div>
+        </div>
+
+        <div id="cdDoneMsg" class="countdown-done" style="display:none;"></div>
+      </div>
+    </div>
   </section>
 
   <!-- Section 1: Announcements & Contact Book -->

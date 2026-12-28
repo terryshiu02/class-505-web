@@ -1106,6 +1106,10 @@
     document.getElementById("setAcademicYear").value = s.academicYear || "";
     document.getElementById("setHeroTitle").value = s.heroTitle || "";
     document.getElementById("setHeroSubtitle").value = s.heroSubtitle || "";
+    document.getElementById("setCountdownEnabled").checked = s.countdownEnabled !== false;
+    document.getElementById("setCountdownTitle").value = s.countdownTitle || "期末考";
+    document.getElementById("setCountdownTarget").value = s.countdownTarget || "2027-01-13T08:40";
+    document.getElementById("setCountdownNote").value = s.countdownNote || "";
     document.getElementById("setGasUrl").value = ClassAPI.getGasUrl();
   }
 
@@ -1317,6 +1321,21 @@
           heroSubtitle: document.getElementById("setHeroSubtitle").value.trim()
         },
         "網站基本設定已儲存！"
+      );
+    });
+
+    document.getElementById("saveCountdownBtn").addEventListener("click", async () => {
+      const title = document.getElementById("setCountdownTitle").value.trim();
+      const target = document.getElementById("setCountdownTarget").value.trim();
+      if (!title || !target) return showToast("請填寫倒數標題與目標日期時間", "error");
+      await saveSettingsPatch(
+        {
+          countdownEnabled: document.getElementById("setCountdownEnabled").checked,
+          countdownTitle: title,
+          countdownTarget: target,
+          countdownNote: document.getElementById("setCountdownNote").value.trim()
+        },
+        "首頁倒數計時設定已儲存！"
       );
     });
 

@@ -9,7 +9,8 @@
     selectedContactId: null,
     activeAlbum: null,
     lightboxPhotos: [],
-    lightboxIndex: 0
+    lightboxIndex: 0,
+    countdownTimer: null
   };
 
   const CATEGORY_BADGE = {
@@ -131,6 +132,83 @@
       syncTag.className = "badge badge-honey";
       syncTag.textContent = "🌿 本機展示模式";
     }
+
+    renderCountdown(s);
+  }
+
+  // ---------- Homepage Countdown Timer ----------
+  function parseTaiwanDateTime(raw) {
+    const m = String(raw || "").trim().match(/^(\d{4})-(\d{2})-(\d{2})[T\s](\d{1,2}):(\d{2})/);
+    if (!m) return null;
+    const hh = String(m[4]).padStart(2, "0");
+    const dt = new Date(`${m[1]}-${m[2]}-${m[3]}T${hh}:${m[5]}:00+08:00`);
+    return isNaN(dt.getTime()) ? null : { dt, year: Number(m[1]), month: Number(m[2]), day: Number(m[3]), hh, mm: m[5] };
+  }
+
+  function renderCountdown(settings) {
+    if (state.countdownTimer) {
+      clearInterval(state.countdownTimer);
+      state.countdownTimer = null;
+    }
+
+    const banner = document.getElementById("countdownBanner");
+    if (!banner) return;
+
+    const enabled = settings.countdownEnabled !== false;
+    const title = (settings.countdownTitle || "期末考").trim();
+    const parsed = parseTaiwanDateTime(settings.countdownTarget || "2027-01-13T08:40");
+
+    if (!enabled || !title || !parsed) {
+      banner.classList.add("hidden");
+      return;
+    }
+
+    banner.classList.remove("hidden");
+    const weekNames = ["日", "一", "二", "三", "四", "五", "六"];
+    // 以台灣時區計算星期幾
+    const twDay = new Date(parsed.dt.getTime() + 8 * 3600 * 1000).getUTCDay();
+    document.getElementById("cdTitle").textContent = title;
+    document.getElementById("cdTargetBadge").textContent = `📅 ${parsed.month}/${parsed.day}（${weekNames[twDay]}）${parsed.hh}:${parsed.mm}`;
+
+    const noteEl = document.getElementById("cdNote");
+    const noteText = (settings.countdownNote || "").trim();
+    noteEl.textContent = noteText;
+    noteEl.style.display = noteText ? "block" : "none";
+
+    const boxesEl = document.getElementById("cdBoxes");
+    const doneEl = document.getElementById("cdDoneMsg");
+    const daysEl = document.getElementById("cdDays");
+    const hoursEl = document.getElementById("cdHours");
+    const minsEl = document.getElementById("cdMins");
+    const secsEl = document.getElementById("cdSecs");
+
+    function tick() {
+      const diffMs = parsed.dt.getTime() - Date.now();
+      if (diffMs <= 0) {
+        boxesEl.style.display = "none";
+        doneEl.style.display = "block";
+        doneEl.textContent = `🎉 「${title}」時間到！祝 505 同學們作答順利、發揮最佳實力！`;
+        if (state.countdownTimer) {
+          clearInterval(state.countdownTimer);
+          state.countdownTimer = null;
+        }
+        return;
+      }
+      boxesEl.style.display = "flex";
+      doneEl.style.display = "none";
+      const totalSec = Math.floor(diffMs / 1000);
+      const d = Math.floor(totalSec / 86400);
+      const h = Math.floor((totalSec % 86400) / 3600);
+      const m = Math.floor((totalSec % 3600) / 60);
+      const s = totalSec % 60;
+      daysEl.textContent = String(d);
+      hoursEl.textContent = String(h).padStart(2, "0");
+      minsEl.textContent = String(m).padStart(2, "0");
+      secsEl.textContent = String(s).padStart(2, "0");
+    }
+
+    tick();
+    state.countdownTimer = setInterval(tick, 1000);
   }
 
   // ---------- Announcements ----------
