@@ -7,8 +7,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/theme.css?v=20261228-4">
-  <link rel="stylesheet" href="css/admin.css?v=20261228-4">
+  <link rel="stylesheet" href="css/theme.css?v=20261228-5">
+  <link rel="stylesheet" href="css/admin.css?v=20261228-5">
 </head>
 <body class="admin-body">
   <!-- Login Screen -->
@@ -189,7 +189,10 @@
           <div class="card-box">
             <div class="card-box-title">
               <span>📤 上傳照片到 Google Drive</span>
-              <button id="createAlbumFolderBtn" type="button" class="btn btn-soft btn-sm">📁 ＋ 在 Drive 建立新相簿資料夾</button>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button id="linkExistingAlbumBtn" type="button" class="btn btn-sky btn-sm">🔗 ＋ 連結現有 Drive 資料夾為相簿</button>
+                <button id="createAlbumFolderBtn" type="button" class="btn btn-soft btn-sm">📁 ＋ 在 Drive 建立新相簿資料夾</button>
+              </div>
             </div>
 
             <div class="form-row-2">
@@ -484,8 +487,8 @@
     </div>
   </div>
 
-  <script src="js/config.js?v=20261228-4"></script>
-  <script src="js/api.js?v=20261228-4"></script>
-  <script src="js/admin.js?v=20261228-4"></script>
+  <script src="js/config.js?v=20261228-5"></script>
+  <script src="js/api.js?v=20261228-5"></script>
+  <script src="js/admin.js?v=20261228-5"></script>
 </body>
 </html>

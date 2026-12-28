@@ -146,6 +146,43 @@
           });
           parsed._syncedContactIds = Array.from(synced);
         }
+        // 自動合併程式碼中新加入的雲端相簿（如「升上五年級的我」）
+        if (Array.isArray(parsed.demoAlbums) && Array.isArray(parsed.albumMeta)) {
+          const syncedAlbums = new Set(parsed._syncedAlbumIds || ["demo-album-1", "demo-album-2", "demo-album-3"]);
+          const defAlbums = window.CLASS_CONFIG.DEFAULT_DATA.demoAlbums || [];
+          const defMeta = window.CLASS_CONFIG.DEFAULT_DATA.albumMeta || [];
+          defAlbums.forEach((da) => {
+            if (!da || !da.folderId) return;
+            const syncKey = da.syncRev ? `${da.folderId}@${da.syncRev}` : da.folderId;
+            if (!syncedAlbums.has(syncKey)) {
+              const existIdx = parsed.demoAlbums.findIndex((a) => a.folderId === da.folderId);
+              if (existIdx >= 0) {
+                parsed.demoAlbums[existIdx] = deepClone(da);
+              } else {
+                parsed.demoAlbums.unshift(deepClone(da));
+              }
+              const dm = defMeta.find((m) => m.folderId === da.folderId);
+              if (dm) {
+                const mIdx = parsed.albumMeta.findIndex((m) => m.folderId === da.folderId);
+                if (mIdx >= 0) parsed.albumMeta[mIdx] = deepClone(dm);
+                else parsed.albumMeta.unshift(deepClone(dm));
+              }
+              if (parsed.settings && !String(da.folderId).startsWith("demo-")) {
+                const curExtra = String(parsed.settings.extraDriveFolderIds || "")
+                  .split(/[\n,]+/)
+                  .map((s) => s.trim())
+                  .filter(Boolean);
+                if (!curExtra.includes(da.folderId)) {
+                  curExtra.push(da.folderId);
+                  parsed.settings.extraDriveFolderIds = curExtra.join(",");
+                }
+              }
+              syncedAlbums.add(syncKey);
+              dirty = true;
+            }
+          });
+          parsed._syncedAlbumIds = Array.from(syncedAlbums);
+        }
         if (dirty) {
           saveLocalStore(parsed);
         }
@@ -427,6 +464,73 @@
       local.demoAlbums = [newFolder, ...(local.demoAlbums || [])];
       saveLocalStore(local);
       return { ok: true, folder: newFolder };
+    },
+
+    async linkExistingDriveAlbum({ title, folderUrlOrId, description = "" }, currentData) {
+      const cleanTitle = (title || "").trim();
+      const folderId = extractDriveId(folderUrlOrId);
+      if (!cleanTitle) throw new Error("請輸入相簿名稱");
+      if (!folderId) throw new Error("請輸入有效的 Google Drive 資料夾網址或 ID");
+
+      if (isCloudMode()) {
+        const s = Object.assign({}, (currentData && currentData.settings) || {});
+        const extra = String(s.extraDriveFolderIds || "")
+          .split(/[\n,]+/)
+          .map((x) => extractDriveId(x))
+          .filter(Boolean);
+        if (!extra.includes(folderId)) extra.push(folderId);
+        s.extraDriveFolderIds = extra.join(",");
+        await gasPost({ action: "saveSettings", settings: s });
+
+        const metaList = ((currentData && currentData.albumMeta) || []).slice();
+        const existIdx = metaList.findIndex((m) => m.folderId === folderId);
+        const metaItem = {
+          folderId,
+          customTitle: cleanTitle,
+          description: (description || "").trim(),
+          coverUrl: existIdx >= 0 ? (metaList[existIdx].coverUrl || "") : "",
+          hidden: false,
+          sortOrder: 0
+        };
+        if (existIdx >= 0) metaList[existIdx] = metaItem;
+        else metaList.unshift(metaItem);
+        await gasPost({ action: "saveCollection", collection: "albumMeta", items: metaList });
+        return { ok: true, folderId };
+      }
+
+      const local = loadLocalStore();
+      const newFolder = {
+        folderId,
+        folderName: cleanTitle,
+        driveUrl: `https://drive.google.com/drive/folders/${folderId}`,
+        updatedAt: new Date().toISOString().slice(0, 10),
+        photos: []
+      };
+      const existAlb = (local.demoAlbums || []).findIndex((a) => a.folderId === folderId);
+      if (existAlb >= 0) local.demoAlbums[existAlb] = Object.assign({}, local.demoAlbums[existAlb], newFolder);
+      else local.demoAlbums = [newFolder, ...(local.demoAlbums || [])];
+
+      const existMeta = (local.albumMeta || []).findIndex((m) => m.folderId === folderId);
+      const metaObj = {
+        folderId,
+        customTitle: cleanTitle,
+        description: (description || "").trim(),
+        coverUrl: existMeta >= 0 ? (local.albumMeta[existMeta].coverUrl || "") : "",
+        hidden: false,
+        sortOrder: 0
+      };
+      if (existMeta >= 0) local.albumMeta[existMeta] = metaObj;
+      else local.albumMeta = [metaObj, ...(local.albumMeta || [])];
+
+      const extra = String((local.settings && local.settings.extraDriveFolderIds) || "")
+        .split(/[\n,]+/)
+        .map((x) => extractDriveId(x))
+        .filter(Boolean);
+      if (!extra.includes(folderId)) extra.push(folderId);
+      if (local.settings) local.settings.extraDriveFolderIds = extra.join(",");
+
+      saveLocalStore(local);
+      return { ok: true, folderId };
     },
 
     async uploadPhotoToDrive({ folderId, fileName, mimeType, base64Data, dataUrl }) {

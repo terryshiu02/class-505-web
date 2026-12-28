@@ -1232,6 +1232,55 @@
     });
     document.getElementById("startUploadBtn").addEventListener("click", handleStartUpload);
 
+    document.getElementById("linkExistingAlbumBtn").addEventListener("click", () => {
+      openModal(
+        "連結現有 Google Drive 資料夾為相簿",
+        `
+          <form id="linkDriveAlbumForm">
+            <div class="form-group">
+              <label class="form-label">相簿顯示名稱</label>
+              <input name="title" class="form-control" placeholder="例如：升上五年級的我" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Google Drive 資料夾網址或 ID</label>
+              <input name="folderUrl" class="form-control" placeholder="https://drive.google.com/drive/folders/..." required>
+              <div class="form-hint">請確認該雲端資料夾已開啟「知道連結的任何人 → 檢視者」權限。</div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">相簿簡介（選填）</label>
+              <input name="description" class="form-control" placeholder="輸入一句活動介紹...">
+            </div>
+            <div style="display:flex; justify-content:flex-end; gap:8px;">
+              <button type="button" class="btn btn-outline" id="modalCancelBtn">取消</button>
+              <button type="submit" class="btn btn-primary">🔗 建立相簿連結</button>
+            </div>
+          </form>
+        `,
+        (body) => {
+          body.querySelector("#modalCancelBtn").addEventListener("click", closeModal);
+          body.querySelector("#linkDriveAlbumForm").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const fd = new FormData(e.target);
+            try {
+              await ClassAPI.linkExistingDriveAlbum(
+                {
+                  title: fd.get("title"),
+                  folderUrlOrId: fd.get("folderUrl"),
+                  description: fd.get("description")
+                },
+                state.data
+              );
+              closeModal();
+              showToast("已成功加入 Google Drive 相簿！", "success");
+              await refreshAllData(true);
+            } catch (err) {
+              showToast("建立失敗：" + err.message, "error");
+            }
+          });
+        }
+      );
+    });
+
     document.getElementById("createAlbumFolderBtn").addEventListener("click", async () => {
       const name = prompt("請輸入要在 Google Drive 建立的新相簿名稱（例如：2026-12 聖誕同樂會）：");
       if (!name || !name.trim()) return;

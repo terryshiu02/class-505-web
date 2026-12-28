@@ -438,11 +438,16 @@
           ? renderImgWithFallback(alb.coverUrl, fallback, alb.displayTitle, "album-cover")
           : `<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:2.4rem;color:var(--ink-muted);">📷</div>`;
 
+        const isRealDriveFolder = !String(alb.folderId || "").startsWith("demo-");
+        const countLabel = alb.photoCount > 0
+          ? `🖼️ ${alb.photoCount} 張`
+          : (isRealDriveFolder ? "☁️ 雲端相簿" : "🖼️ 0 張");
+
         return `
           <article class="album-card" data-folder="${escapeHtml(alb.folderId)}">
             <div class="album-cover-wrap">
               ${coverHtml}
-              <span class="album-count-badge">🖼️ ${alb.photoCount} 張</span>
+              <span class="album-count-badge">${countLabel}</span>
             </div>
             <div class="album-info">
               <h3 class="album-title">${escapeHtml(alb.displayTitle)}</h3>
@@ -471,11 +476,31 @@
     document.getElementById("albumDetailView").style.display = "block";
     document.getElementById("currentAlbumTitle").textContent = album.displayTitle;
     document.getElementById("currentAlbumDesc").textContent = album.description || "";
-    document.getElementById("currentAlbumCount").textContent = `${album.photoCount} 張照片`;
+    const isRealDriveFolder = !String(album.folderId || "").startsWith("demo-");
+    document.getElementById("currentAlbumCount").textContent =
+      album.photoCount > 0 ? `${album.photoCount} 張照片` : (isRealDriveFolder ? "☁️ 雲端硬碟相簿" : "0 張照片");
     document.getElementById("currentAlbumDriveLink").href = album.driveUrl;
 
     const photoGrid = document.getElementById("photoGrid");
     if (!album.photos || !album.photos.length) {
+      if (isRealDriveFolder) {
+        const embedUrl = `https://drive.google.com/embeddedfolderview?id=${encodeURIComponent(album.folderId)}#grid`;
+        photoGrid.innerHTML = `
+          <div style="grid-column:1/-1; background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-lg); overflow:hidden; box-shadow:var(--shadow-sm);">
+            <div style="padding:12px 18px; background:var(--primary-light); border-bottom:1px solid var(--primary-border); font-size:0.86rem; color:var(--primary-dark); display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+              <span>☁️ 直接連動顯示 Google Drive 相簿內容（請確認該雲端資料夾已設為「知道連結的任何人可檢視」）</span>
+              <a href="${escapeHtml(album.driveUrl)}" target="_blank" rel="noopener noreferrer" style="font-weight:700; text-decoration:underline;">在新分頁開啟完整相簿 ↗</a>
+            </div>
+            <iframe
+              src="${escapeHtml(embedUrl)}"
+              title="${escapeHtml(album.displayTitle)}"
+              style="width:100%; height:560px; border:0; display:block; background:#FFFFFF;"
+              loading="lazy">
+            </iframe>
+          </div>
+        `;
+        return;
+      }
       photoGrid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;"><div class="empty-state-icon">🖼️</div><p>這本相簿還沒有照片，老師可從後台直接上傳喔！</p></div>`;
       return;
     }

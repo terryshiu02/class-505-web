@@ -60,7 +60,7 @@
         teacherMessage:
           "親愛的 505 家長與小朋友們：\n\n歡迎來到我們的班級網頁！這裡會定期更新最新公告、每日聯絡簿、課表行事曆，以及連動 Google 雲端硬碟的班級相簿。\n\n希望透過這個溫馨的小空間，讓親師溝通更即時，也一起收藏孩子們在高年級的珍貴回憶！",
         driveFolderId: "1D2_pVGxUd02Rmx6_GaTYcm0iuitmzGHT",
-        extraDriveFolderIds: "",
+        extraDriveFolderIds: "1UpJKmPuiF56AsIywn1tGsi1NNtnncVMj",
         countdownEnabled: true,
         countdownTitle: "期末考",
         countdownTarget: "2027-01-13T08:40",
@@ -305,6 +305,15 @@
 
       albumMeta: [
         {
+          folderId: "1UpJKmPuiF56AsIywn1tGsi1NNtnncVMj",
+          syncRev: 1,
+          customTitle: "升上五年級的我",
+          description: "記錄升上五年級的成長點滴與精彩校園生活！",
+          coverUrl: makeIllustration("#E6F3EC", "#EAF4FC", "🌟", "升上五年級的我", "505 班雲端相簿"),
+          hidden: false,
+          sortOrder: 0
+        },
+        {
           folderId: "demo-album-1",
           customTitle: "2026 秋季運動會精彩花絮",
           description: "大隊接力、趣味競賽與全班加油吶喊的熱血瞬間！（連結 GAS 後將自動顯示您雲端硬碟的真實資料夾）",
@@ -332,6 +341,14 @@
 
       // 本機展示模式用的模擬相簿（連線 GAS 後會由 Google Drive 即時取代）
       demoAlbums: [
+        {
+          folderId: "1UpJKmPuiF56AsIywn1tGsi1NNtnncVMj",
+          syncRev: 1,
+          folderName: "升上五年級的我",
+          driveUrl: "https://drive.google.com/drive/folders/1UpJKmPuiF56AsIywn1tGsi1NNtnncVMj",
+          updatedAt: "2026-12-28",
+          photos: []
+        },
         {
           folderId: "demo-album-1",
           folderName: "2026 秋季運動會精彩花絮",
