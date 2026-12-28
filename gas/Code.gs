@@ -533,7 +533,7 @@ function getDefaultSeedData() {
         weekday: "星期二",
         homework: [
           "數習 102、103",
-          "課堂L11成語甲上x3、甲x5、甲下x4",
+          "國習86-88",
           "日記：2026印象最深的事"
         ],
         bringItems: "",
