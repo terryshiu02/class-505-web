@@ -105,11 +105,13 @@
       contactBooks: [
         {
           id: "cb-20261228",
+          syncRev: 2,
           date: "2026-12-28",
           weekday: "星期一",
           homework: [
             "數習100、101",
-            "乙本68-70"
+            "乙本68-70",
+            "(1)週二考國L12生字。(2)考數L9"
           ],
           bringItems: "",
           teacherNote: ""
