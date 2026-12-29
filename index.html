@@ -7,8 +7,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/theme.css?v=20261229-1">
-  <link rel="stylesheet" href="css/main.css?v=20261229-1">
+  <link rel="stylesheet" href="css/theme.css?v=20261229-2">
+  <link rel="stylesheet" href="css/main.css?v=20261229-2">
 </head>
 <body>
   <!-- Demo Mode Notice Banner -->
@@ -45,6 +45,23 @@
 
   <!-- Hero Section & Teacher's Message -->
   <section id="top" class="hero">
+    <div class="container">
+      <!-- Hand-Drawn Sin-Fong Elementary Watercolor Showcase -->
+      <div id="campusShowcase" class="campus-showcase" aria-label="新豐國小手繪校園風景">
+        <div class="campus-stage">
+          <img class="campus-slide active" data-scene="0" src="images/campus-gate.jpg" alt="新竹縣新豐國民小學手繪校門晨光">
+          <img class="campus-slide" data-scene="1" src="images/campus-track.jpg" alt="新豐國小陽光操場與紅跑道手繪插畫">
+          <div class="campus-controls">
+            <div class="campus-scene-tabs" role="tablist" aria-label="切換校園手繪場景">
+              <button type="button" class="campus-tab active" data-scene-btn="0">🏫 新豐校門晨光</button>
+              <button type="button" class="campus-tab" data-scene-btn="1">🏃 陽光操場跑道</button>
+            </div>
+            <button type="button" id="campusZoomBtn" class="campus-zoom-btn">🔍 欣賞完整插畫</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <div class="container hero-grid">
       <div>
         <div id="heroKicker" class="hero-kicker">
@@ -300,6 +317,47 @@
     </div>
   </section>
 
+  <!-- Hand-Drawn Campus Postcards Showcase -->
+  <section class="campus-postcards-band" aria-label="新豐國小校園手繪明信片">
+    <div class="container">
+      <div class="section-head" style="margin-bottom:20px;">
+        <div>
+          <div class="section-label" style="color:var(--coral);">🎨 OUR CAMPUS</div>
+          <h2 class="section-title">新豐國小的溫暖日常</h2>
+          <p class="section-desc">在綠樹環繞的校園與陽光紅跑道上，收藏 505 班每一天的歡笑與成長足跡</p>
+        </div>
+      </div>
+
+      <div class="campus-postcards-grid">
+        <figure class="campus-postcard" data-campus-idx="0" style="margin:0;">
+          <div class="campus-postcard-img">
+            <img src="images/campus-gate.jpg" alt="新竹縣新豐國民小學手繪校門" loading="lazy">
+          </div>
+          <figcaption class="campus-postcard-caption">
+            <div>
+              <strong>🏫 新竹縣新豐國民小學 · 校門晨光</strong>
+              <div><span>每天早晨帶著滿滿朝氣走進熟悉的校園</span></div>
+            </div>
+            <span class="badge badge-green">點擊放大</span>
+          </figcaption>
+        </figure>
+
+        <figure class="campus-postcard" data-campus-idx="1" style="margin:0;">
+          <div class="campus-postcard-img">
+            <img src="images/campus-track.jpg" alt="新豐國小手繪操場與溜滑梯" loading="lazy">
+          </div>
+          <figcaption class="campus-postcard-caption">
+            <div>
+              <strong>🏃 陽光紅跑道與綠蔭操場</strong>
+              <div><span>下課盡情奔跑、大隊接力揮灑汗水的快樂天地</span></div>
+            </div>
+            <span class="badge badge-coral">點擊放大</span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
   <!-- Footer -->
   <footer class="site-footer">
     <div class="container footer-inner">
@@ -343,8 +401,8 @@
     <div id="lightboxCaption" class="lightbox-caption"></div>
   </div>
 
-  <script src="js/config.js?v=20261229-1"></script>
-  <script src="js/api.js?v=20261229-1"></script>
-  <script src="js/main.js?v=20261229-1"></script>
+  <script src="js/config.js?v=20261229-2"></script>
+  <script src="js/api.js?v=20261229-2"></script>
+  <script src="js/main.js?v=20261229-2"></script>
 </body>
 </html>

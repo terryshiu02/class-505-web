@@ -1,48 +1,48 @@
 /* ==========================================================================
-   505 班級網頁 — 清新日系校園風設計系統 (Theme Tokens & Base Styles)
-   Palette: 米白紙張 + 森林草綠 + 晴空淺藍 + 暖陽蜜黃
+   505 班級網頁 — 新豐國小手繪水彩校園風設計系統 (Theme Tokens & Base Styles)
+   Palette: 手工水彩棉紙 + 校園樹蔭橄欖綠 + 蠟筆晴空藍 + 紅土跑道磚橘 + 暖陽蜜黃
    ========================================================================== */
 
 :root {
-  /* Core Palette */
-  --bg-cream: #FAF8F3;
-  --bg-soft: #F3EFE6;
-  --surface: #FFFFFF;
-  --surface-tint: #F8FBF9;
+  /* Core Palette (Extracted from Sin-Fong Elementary Hand-Drawn Illustrations) */
+  --bg-cream: #F4EFE4;
+  --bg-soft: #EBE4D4;
+  --surface: #FFFEFA;
+  --surface-tint: #F7F9F4;
 
-  --primary: #4A8B6F;
-  --primary-dark: #386E57;
-  --primary-light: #E6F3EC;
-  --primary-border: #C5E2D3;
+  --primary: #578048;
+  --primary-dark: #406134;
+  --primary-light: #EAF1E4;
+  --primary-border: #C4D6B6;
 
-  --sky: #5596C9;
-  --sky-dark: #3D78A8;
-  --sky-light: #EAF4FC;
-  --sky-border: #C7E0F4;
+  --sky: #5594C8;
+  --sky-dark: #3B73A2;
+  --sky-light: #E8F2FB;
+  --sky-border: #C0DBF2;
 
-  --honey: #DF9A36;
-  --honey-light: #FDF4E3;
-  --honey-border: #F5DCAC;
+  --honey: #DDA03B;
+  --honey-light: #FDF3E1;
+  --honey-border: #F2D6A2;
 
-  --coral: #D96B52;
-  --coral-light: #FDEEE9;
-  --coral-border: #F5C7BA;
+  --coral: #D46848;
+  --coral-light: #FCECE6;
+  --coral-border: #F2C3B3;
 
-  --lavender: #7F78B8;
-  --lavender-light: #F0EFFA;
+  --lavender: #6E7FA3;
+  --lavender-light: #EDF1F8;
 
   /* Text & Borders */
-  --ink: #2E3A35;
-  --ink-secondary: #5C6B64;
-  --ink-muted: #83918A;
-  --border: #E8E2D5;
-  --border-strong: #D7CFC0;
+  --ink: #2D3636;
+  --ink-secondary: #566260;
+  --ink-muted: #7D8783;
+  --border: #E2DAC9;
+  --border-strong: #CFC4AE;
 
   /* Elevation */
-  --shadow-xs: 0 2px 6px rgba(46, 58, 53, 0.04);
-  --shadow-sm: 0 4px 16px rgba(46, 58, 53, 0.06);
-  --shadow-md: 0 10px 30px rgba(46, 58, 53, 0.08);
-  --shadow-lg: 0 20px 50px rgba(46, 58, 53, 0.14);
+  --shadow-xs: 0 2px 6px rgba(45, 54, 54, 0.045);
+  --shadow-sm: 0 5px 18px rgba(45, 54, 54, 0.065);
+  --shadow-md: 0 12px 32px rgba(45, 54, 54, 0.09);
+  --shadow-lg: 0 22px 52px rgba(45, 54, 54, 0.15);
 
   /* Radii */
   --radius-sm: 10px;

@@ -3,7 +3,7 @@
    ========================================================================== */
 
 body.admin-body {
-  background: #F4F2EC;
+  background: var(--bg-cream);
   min-height: 100vh;
 }
 
@@ -14,19 +14,37 @@ body.admin-body {
   align-items: center;
   justify-content: center;
   padding: 24px;
+  background-color: var(--bg-cream);
   background-image:
-    radial-gradient(circle at 18% 20%, rgba(154, 209, 181, 0.35), transparent 40%),
-    radial-gradient(circle at 82% 80%, rgba(163, 206, 238, 0.35), transparent 42%);
+    radial-gradient(circle at 18% 20%, rgba(107, 169, 220, 0.2), transparent 40%),
+    radial-gradient(circle at 82% 80%, rgba(110, 148, 82, 0.2), transparent 42%);
 }
 
 .login-card {
   width: 100%;
-  max-width: 440px;
+  max-width: 460px;
   background: var(--surface);
-  border: 1px solid var(--border);
+  border: 1.5px solid var(--border-strong);
   border-radius: var(--radius-xl);
-  padding: 34px 30px;
+  padding: 20px 28px 30px;
   box-shadow: var(--shadow-lg);
+}
+
+.login-campus-banner {
+  width: 100%;
+  aspect-ratio: 16 / 8.5;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  margin-bottom: 18px;
+  background: #F4EFE4;
+}
+
+.login-campus-banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 75%;
 }
 
 .login-brand {
