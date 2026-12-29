@@ -510,7 +510,7 @@ function getDefaultSeedData() {
       teacherAvatar: "🌱",
       teacherMessage: "親愛的 505 家長與小朋友們：\n\n歡迎來到我們的班級網頁！這裡會定期更新最新公告、每日聯絡簿、課表行事曆，以及連動 Google 雲端硬碟的班級相簿。\n\n希望透過這個溫馨的小空間，讓親師溝通更即時，也一起收藏孩子們在高年級的珍貴回憶！",
       driveFolderId: DEFAULT_DRIVE_FOLDER_ID,
-      extraDriveFolderIds: "1tY4PFRQtNn6L8bxk_f2C7iGdx475T0UC,1UpJKmPuiF56AsIywn1tGsi1NNtnncVMj",
+      extraDriveFolderIds: "1Cluai2H0FXHlrGvhpPyB0iOsAEE-5TCB,1tY4PFRQtNn6L8bxk_f2C7iGdx475T0UC,1UpJKmPuiF56AsIywn1tGsi1NNtnncVMj",
       countdownEnabled: true,
       countdownTitle: "期末考",
       countdownTarget: "2027-01-13T08:40",
@@ -651,6 +651,14 @@ function getDefaultSeedData() {
       }
     ],
     albumMeta: [
+      {
+        folderId: "1Cluai2H0FXHlrGvhpPyB0iOsAEE-5TCB",
+        customTitle: "115-12月個人照",
+        description: "505 班 12 月同學個人風采與笑容紀錄！",
+        coverUrl: "",
+        hidden: false,
+        sortOrder: -2
+      },
       {
         folderId: "1tY4PFRQtNn6L8bxk_f2C7iGdx475T0UC",
         customTitle: "115戶外教育-小人國",
