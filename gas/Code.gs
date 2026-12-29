@@ -528,6 +528,19 @@ function getDefaultSeedData() {
     ],
     contactBooks: [
       {
+        id: "cb-20261230",
+        date: "2026-12-30",
+        weekday: "星期三",
+        homework: [
+          "數作(20)",
+          "國L11成語甲上x3、甲x5、甲下x6",
+          "聽寫訂簽x6 +簽名",
+          "W4考國L10"
+        ],
+        bringItems: "",
+        teacherNote: ""
+      },
+      {
         id: "cb-20261229",
         date: "2026-12-29",
         weekday: "星期二",
