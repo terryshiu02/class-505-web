@@ -481,6 +481,12 @@
       album.photoCount > 0 ? `${album.photoCount} 張照片` : (isRealDriveFolder ? "☁️ 雲端硬碟相簿" : "0 張照片");
     document.getElementById("currentAlbumDriveLink").href = album.driveUrl;
 
+    const editCoverShortcut = document.getElementById("adminEditCoverShortcutBtn");
+    if (editCoverShortcut) {
+      // 僅在教師已登入後台時於前台相簿內顯示「🖼️ 後台選擇封面」快捷鍵，一般家長訪客不顯示
+      editCoverShortcut.style.display = ClassAPI.getToken() ? "inline-flex" : "none";
+    }
+
     const photoGrid = document.getElementById("photoGrid");
     if (!album.photos || !album.photos.length) {
       if (isRealDriveFolder) {
@@ -563,6 +569,12 @@
     document.getElementById("lightboxCounter").textContent = `${state.lightboxIndex + 1} / ${state.lightboxPhotos.length}`;
     document.getElementById("lightboxCaption").textContent = cleanName + (p.dateCreated ? ` · ${p.dateCreated}` : "");
     document.getElementById("lightboxDriveBtn").href = p.viewUrl || p.fullUrl || "#";
+
+    const setCoverBtn = document.getElementById("lightboxSetCoverBtn");
+    if (setCoverBtn) {
+      const canSetCover = Boolean(ClassAPI.getToken() && state.activeAlbum && p.thumbnailUrl);
+      setCoverBtn.style.display = canSetCover ? "inline-flex" : "none";
+    }
   }
 
   // ---------- Honor Roll & Works ----------
@@ -847,6 +859,31 @@
       state.activeAlbum = null;
       renderAlbums(state.data.albums || [], state.data.driveError);
     });
+
+    const editCoverShortcutBtn = document.getElementById("adminEditCoverShortcutBtn");
+    if (editCoverShortcutBtn) {
+      editCoverShortcutBtn.addEventListener("click", () => {
+        if (state.activeAlbum) {
+          sessionStorage.setItem("class505_pick_cover_folder", state.activeAlbum.folderId);
+        }
+        window.location.href = "admin.html#albums";
+      });
+    }
+
+    const lbSetCoverBtn = document.getElementById("lightboxSetCoverBtn");
+    if (lbSetCoverBtn) {
+      lbSetCoverBtn.addEventListener("click", async () => {
+        const p = state.lightboxPhotos[state.lightboxIndex];
+        if (!state.activeAlbum || !p) return;
+        try {
+          await ClassAPI.updateAlbumCover(state.activeAlbum.folderId, p.thumbnailUrl, state.data);
+          showToast(`已將此照片設為「${state.activeAlbum.displayTitle}」封面！`, "success");
+          await loadPage(false);
+        } catch (err) {
+          showToast("設定封面失敗：" + err.message, "error");
+        }
+      });
+    }
 
     // Honor / Work tabs
     const tabHonorBtn = document.getElementById("tabHonorBtn");

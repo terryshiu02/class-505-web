@@ -39,11 +39,14 @@
   }
 
   // ---------- Modal Helpers ----------
-  function openModal(title, html, onReady) {
+  function openModal(title, html, onReady, { wide = false } = {}) {
     document.getElementById("adminModalTitle").textContent = title;
+    const modalEl = document.getElementById("adminModal");
+    const cardEl = modalEl.querySelector(".modal-card");
+    if (cardEl) cardEl.classList.toggle("modal-wide", Boolean(wide));
     const body = document.getElementById("adminModalBody");
     body.innerHTML = html;
-    document.getElementById("adminModal").classList.add("open");
+    modalEl.classList.add("open");
     if (typeof onReady === "function") onReady(body);
   }
 
@@ -419,14 +422,20 @@
 
     grid.innerHTML = albums
       .map(
-        (alb, idx) => `
+        (alb, idx) => {
+          const hasCustom = Boolean((alb.customCoverUrl || "").trim());
+          return `
           <div class="album-admin-card ${alb.hidden ? "hidden-album" : ""}" data-folder="${escapeHtml(alb.folderId)}">
-            <div class="album-admin-cover">
+            <div class="album-admin-cover trigger-cover-picker" title="點擊更換此相簿封面照片">
               ${
                 alb.coverUrl
                   ? `<img src="${escapeHtml(alb.coverUrl)}" alt="${escapeHtml(alb.displayTitle)}" referrerpolicy="no-referrer">`
                   : `<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:2rem;color:var(--ink-muted);">📷</div>`
               }
+              <span class="album-cover-status-tag ${hasCustom ? "custom" : ""}">${hasCustom ? "⭐ 已自訂封面" : "自動封面"}</span>
+              <div class="album-cover-hover-overlay">
+                <span class="album-cover-hover-pill">🖼️ 點擊選擇封面照片</span>
+              </div>
               <span class="album-count-badge">🖼️ ${alb.photoCount} 張</span>
             </div>
             <div class="album-admin-body">
@@ -453,12 +462,13 @@
               </div>
               <input type="hidden" class="meta-cover" value="${escapeHtml(alb.customCoverUrl || "")}">
               <div style="display:flex; gap:8px; margin-top:4px;">
-                <button type="button" class="btn btn-outline btn-sm pick-cover-btn" style="flex:1;">🖼️ 指定封面照片</button>
+                <button type="button" class="btn btn-primary btn-sm pick-cover-btn" style="flex:1;">🖼️ 選擇封面照片</button>
                 <a href="${escapeHtml(alb.driveUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-soft btn-sm">Drive ↗</a>
               </div>
             </div>
           </div>
-        `
+        `;
+        }
       )
       .join("");
 
@@ -468,70 +478,214 @@
       });
     });
 
-    grid.querySelectorAll(".pick-cover-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const card = btn.closest(".album-admin-card");
+    grid.querySelectorAll(".pick-cover-btn, .trigger-cover-picker").forEach((el) => {
+      el.addEventListener("click", () => {
+        const card = el.closest(".album-admin-card");
         const folderId = card.dataset.folder;
         const alb = albums.find((a) => a.folderId === folderId);
         if (!alb) return;
-        openCoverPicker(alb, (chosenUrl) => {
-          card.querySelector(".meta-cover").value = chosenUrl;
-          const img = card.querySelector(".album-admin-cover img");
-          if (img && chosenUrl) img.src = chosenUrl;
-          showToast("已選取新封面，記得點擊「儲存所有相簿設定」喔！", "info");
-        });
+        openCoverPicker(alb);
       });
     });
+
+    // 若從前台點擊「更換相簿封面」帶入指定相簿，自動開啟該相簿的封面選擇器
+    const pendingCoverFolder = sessionStorage.getItem("class505_pick_cover_folder");
+    if (pendingCoverFolder) {
+      sessionStorage.removeItem("class505_pick_cover_folder");
+      const targetAlb = albums.find((a) => String(a.folderId) === pendingCoverFolder);
+      if (targetAlb) {
+        switchView("albums");
+        setTimeout(() => openCoverPicker(targetAlb), 80);
+      }
+    }
   }
 
-  function openCoverPicker(album, onPick) {
+  function openCoverPicker(album) {
     const photos = album.photos || [];
-    const current = album.customCoverUrl || "";
+    const defaultFirstUrl = photos.length > 0 ? photos[0].thumbnailUrl : "";
+    let selectedUrl = (album.customCoverUrl || "").trim();
+
+    function getPreviewSrc(url) {
+      const clean = (url || "").trim();
+      if (clean) return ClassAPI.normalizeImageUrl(clean, 1000);
+      return defaultFirstUrl || album.coverUrl || "";
+    }
+
     openModal(
-      `選擇「${album.displayTitle}」的相簿封面`,
+      `🖼️ 選擇「${album.displayTitle}」的封面照片`,
       `
+        <div class="cover-preview-banner">
+          <div class="cover-preview-box">
+            <img id="coverLivePreviewImg" src="${escapeHtml(getPreviewSrc(selectedUrl))}" alt="封面即時預覽" referrerpolicy="no-referrer">
+          </div>
+          <div style="flex:1; min-width:210px;">
+            <div style="font-weight:700; font-size:0.98rem; margin-bottom:4px;">目前封面預覽</div>
+            <div id="coverLiveStatusText" style="font-size:0.84rem; color:var(--ink-secondary); margin-bottom:10px;">
+              ${selectedUrl ? "⭐ 已指定自訂封面照片" : "目前使用預設封面（相簿第 1 張照片）"}
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" id="coverResetDefaultBtn" class="btn btn-outline btn-sm">↺ 恢復預設第 1 張</button>
+              <button type="button" id="coverUploadLocalBtn" class="btn btn-soft btn-sm">📤 從電腦上傳封面圖</button>
+              <input id="coverUploadLocalInput" type="file" accept="image/*" style="display:none;">
+            </div>
+          </div>
+        </div>
+
         <div class="form-group">
-          <label class="form-label">方式一：直接從本相簿照片中挑選</label>
+          <div class="cover-picker-toolbar">
+            <label class="form-label" style="margin:0;">直接點選相簿內照片作為封面（共 ${photos.length} 張，雙擊照片可直接儲存）</label>
+            ${
+              photos.length > 12
+                ? `<input id="coverSearchInput" type="search" class="form-control" style="width:220px; padding:6px 12px; font-size:0.84rem;" placeholder="🔍 搜尋編號（如 #15）或檔名">`
+                : ""
+            }
+          </div>
           ${
             photos.length
-              ? `<div class="cover-picker-grid">
+              ? `<div id="coverPickerGrid" class="cover-picker-grid">
                   ${photos
-                    .map(
-                      (p) => `
-                        <div class="cover-option ${current === p.thumbnailUrl ? "selected" : ""}" data-url="${escapeHtml(p.thumbnailUrl)}">
-                          <img src="${escapeHtml(p.thumbnailUrl)}" alt="${escapeHtml(p.name)}" referrerpolicy="no-referrer">
+                    .map((p, idx) => {
+                      const label = `#${idx + 1} · ${(p.name || "").replace(/\.[^/.]+$/, "")}`;
+                      const isSel = selectedUrl ? selectedUrl === p.thumbnailUrl : idx === 0;
+                      const fallback = ClassAPI.getFallbackImageUrl(p);
+                      return `
+                        <div class="cover-option ${isSel ? "selected" : ""}" data-url="${escapeHtml(p.thumbnailUrl)}" data-label="${escapeHtml(label.toLowerCase())}" title="${escapeHtml(label)}">
+                          <img src="${escapeHtml(p.thumbnailUrl)}" alt="${escapeHtml(label)}" loading="lazy" referrerpolicy="no-referrer"
+                               onerror="if(!this.dataset.fb && '${escapeHtml(fallback)}'){this.dataset.fb='1';this.src='${escapeHtml(fallback)}';}">
+                          <span class="cover-option-check">✓ 封面</span>
+                          <div class="cover-option-label">${escapeHtml(label)}</div>
                         </div>
-                      `
-                    )
+                      `;
+                    })
                     .join("")}
                 </div>`
-              : `<p class="form-hint">此相簿目前沒有照片可挑選。</p>`
+              : `<div class="empty-state" style="padding:24px;"><p>此相簿尚未載入照片清單，您可使用上方「📤 從電腦上傳封面圖」或於下方貼上 Google Drive 單張照片連結。</p></div>`
           }
         </div>
-        <div class="form-group">
-          <label class="form-label">方式二：貼上自訂封面圖片網址（留空則自動使用第一張）</label>
-          <input id="customCoverInput" type="text" class="form-control" value="${escapeHtml(current)}" placeholder="留空為自動第一張">
-        </div>
-        <div style="display:flex; justify-content:flex-end; gap:8px;">
-          <button type="button" id="coverCancelBtn" class="btn btn-outline btn-sm">取消</button>
-          <button type="button" id="coverConfirmBtn" class="btn btn-primary btn-sm">套用封面</button>
+
+        <details style="margin-bottom:16px; font-size:0.86rem;">
+          <summary style="cursor:pointer; font-weight:600; color:var(--ink-secondary);">🔗 進階：貼上 Google Drive 單張照片分享連結或外部圖片網址</summary>
+          <div style="margin-top:8px;">
+            <input id="customCoverInput" type="text" class="form-control" value="${escapeHtml(selectedUrl)}" placeholder="貼上 https://drive.google.com/file/d/.../view 或圖片網址">
+          </div>
+        </details>
+
+        <div style="display:flex; justify-content:flex-end; gap:10px;">
+          <button type="button" id="coverCancelBtn" class="btn btn-outline">取消</button>
+          <button type="button" id="coverConfirmBtn" class="btn btn-primary">💾 立即儲存為相簿封面</button>
         </div>
       `,
       (body) => {
+        const previewImg = body.querySelector("#coverLivePreviewImg");
+        const statusText = body.querySelector("#coverLiveStatusText");
         const input = body.querySelector("#customCoverInput");
-        body.querySelectorAll(".cover-option").forEach((opt) => {
+        const options = body.querySelectorAll(".cover-option");
+
+        function updateSelection(newUrl, statusLabel) {
+          selectedUrl = (newUrl || "").trim();
+          input.value = selectedUrl;
+          const normalized = getPreviewSrc(selectedUrl);
+          if (normalized) previewImg.src = normalized;
+          statusText.textContent = statusLabel || (selectedUrl ? "⭐ 已選取新封面（點擊右下角立即儲存）" : "已恢復預設封面（相簿第 1 張照片）");
+          options.forEach((opt, idx) => {
+            const match = selectedUrl ? opt.dataset.url === selectedUrl : idx === 0;
+            opt.classList.toggle("selected", match);
+          });
+        }
+
+        async function saveCoverNow() {
+          const btn = body.querySelector("#coverConfirmBtn");
+          btn.disabled = true;
+          btn.textContent = "儲存中...";
+          try {
+            // 先一併保留畫面上未儲存的標題/簡介/排序修改，再更新該相簿封面
+            const cards = document.querySelectorAll("#adminAlbumGrid .album-admin-card");
+            if (cards.length) {
+              const metaList = Array.from(cards).map((card, idx) => ({
+                folderId: card.dataset.folder,
+                customTitle: card.querySelector(".meta-title").value.trim(),
+                description: card.querySelector(".meta-desc").value.trim(),
+                sortOrder: Number(card.querySelector(".meta-order").value) || idx + 1,
+                hidden: card.querySelector(".meta-hidden").checked,
+                coverUrl:
+                  card.dataset.folder === album.folderId
+                    ? (selectedUrl ? ClassAPI.normalizeImageUrl(selectedUrl, 1000) : "")
+                    : card.querySelector(".meta-cover").value.trim()
+              }));
+              await ClassAPI.saveCollection("albumMeta", metaList);
+            } else {
+              await ClassAPI.updateAlbumCover(album.folderId, selectedUrl, state.data);
+            }
+            closeModal();
+            showToast(`已成功更新「${album.displayTitle}」的封面照片！`, "success");
+            await refreshAllData(false);
+          } catch (err) {
+            showToast("儲存封面失敗：" + err.message, "error");
+            btn.disabled = false;
+            btn.textContent = "💾 立即儲存為相簿封面";
+          }
+        }
+
+        options.forEach((opt) => {
           opt.addEventListener("click", () => {
-            body.querySelectorAll(".cover-option").forEach((o) => o.classList.remove("selected"));
-            opt.classList.add("selected");
-            input.value = opt.dataset.url;
+            updateSelection(opt.dataset.url, `⭐ 已選取：${opt.title}`);
+          });
+          opt.addEventListener("dblclick", () => {
+            updateSelection(opt.dataset.url, `⭐ 已選取：${opt.title}`);
+            saveCoverNow();
           });
         });
-        body.querySelector("#coverCancelBtn").addEventListener("click", closeModal);
-        body.querySelector("#coverConfirmBtn").addEventListener("click", () => {
-          onPick(input.value.trim());
-          closeModal();
+
+        const searchIn = body.querySelector("#coverSearchInput");
+        if (searchIn) {
+          searchIn.addEventListener("input", () => {
+            const q = searchIn.value.trim().toLowerCase();
+            options.forEach((opt) => {
+              opt.style.display = !q || (opt.dataset.label || "").includes(q) ? "" : "none";
+            });
+          });
+        }
+
+        body.querySelector("#coverResetDefaultBtn").addEventListener("click", () => {
+          updateSelection("", "已切換為預設封面（相簿第 1 張照片）");
         });
-      }
+
+        input.addEventListener("input", () => {
+          updateSelection(input.value, input.value.trim() ? "🔗 使用自訂圖片連結作為封面" : "");
+        });
+
+        const localBtn = body.querySelector("#coverUploadLocalBtn");
+        const localIn = body.querySelector("#coverUploadLocalInput");
+        localBtn.addEventListener("click", () => localIn.click());
+        localIn.addEventListener("change", async () => {
+          const f = localIn.files && localIn.files[0];
+          if (!f) return;
+          try {
+            showToast("正在最佳化封面圖片...", "info");
+            const comp = await ClassAPI.compressImageFile(f, 1000, 0.85);
+            if (ClassAPI.isCloudMode()) {
+              const res = await ClassAPI.uploadPhotoToDrive({
+                folderId: album.folderId,
+                fileName: `封面_${comp.fileName}`,
+                mimeType: comp.mimeType,
+                base64Data: comp.base64Data,
+                dataUrl: comp.dataUrl
+              });
+              updateSelection((res.photo && res.photo.thumbnailUrl) || comp.dataUrl, "📤 已上傳新封面照片");
+            } else {
+              updateSelection(comp.dataUrl, "📤 已載入自訂封面照片");
+            }
+          } catch (err) {
+            showToast("處理封面圖片失敗：" + err.message, "error");
+          } finally {
+            localIn.value = "";
+          }
+        });
+
+        body.querySelector("#coverCancelBtn").addEventListener("click", closeModal);
+        body.querySelector("#coverConfirmBtn").addEventListener("click", saveCoverNow);
+      },
+      { wide: true }
     );
   }
 

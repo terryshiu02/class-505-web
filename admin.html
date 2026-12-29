@@ -7,8 +7,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/theme.css?v=20261229-3">
-  <link rel="stylesheet" href="css/admin.css?v=20261229-3">
+  <link rel="stylesheet" href="css/theme.css?v=20261229-4">
+  <link rel="stylesheet" href="css/admin.css?v=20261229-4">
 </head>
 <body class="admin-body">
   <!-- Login Screen -->
@@ -182,20 +182,29 @@
         <section id="view-albums" class="admin-view">
           <div class="view-head">
             <div>
-              <h2>📷 相簿管理與 Google Drive 照片上傳</h2>
-              <p>直接上傳照片到 Google Drive 指定相簿、建立新相簿資料夾，並自訂封面或隱藏相簿</p>
+              <h2>📷 相簿封面管理與 Google Drive 上傳</h2>
+              <p>點擊任一本相簿封面或「🖼️ 選擇封面照片」即可從相簿內照片直接挑選封面並立即儲存</p>
             </div>
-            <button id="syncAlbumsNowBtn" type="button" class="btn btn-outline">🔄 重新掃描 Drive 相簿</button>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button id="linkExistingAlbumBtn" type="button" class="btn btn-sky btn-sm">🔗 ＋ 連結現有 Drive 資料夾</button>
+              <button id="syncAlbumsNowBtn" type="button" class="btn btn-outline btn-sm">🔄 重新掃描相簿</button>
+            </div>
+          </div>
+
+          <!-- Album Metadata & Cover Photo Management (Placed FIRST for intuitive cover selection) -->
+          <div class="card-box">
+            <div class="card-box-title">
+              <span>🎨 相簿列表與封面照片選擇（點擊封面即可挑選照片）</span>
+              <button id="saveAlbumMetaBtn" type="button" class="btn btn-primary btn-sm">💾 儲存名稱／排序／隱藏設定</button>
+            </div>
+            <div id="adminAlbumGrid" class="album-admin-grid"></div>
           </div>
 
           <!-- Upload to Drive -->
           <div class="card-box">
             <div class="card-box-title">
-              <span>📤 上傳照片到 Google Drive</span>
-              <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                <button id="linkExistingAlbumBtn" type="button" class="btn btn-sky btn-sm">🔗 ＋ 連結現有 Drive 資料夾為相簿</button>
-                <button id="createAlbumFolderBtn" type="button" class="btn btn-soft btn-sm">📁 ＋ 在 Drive 建立新相簿資料夾</button>
-              </div>
+              <span>📤 上傳新照片到 Google Drive</span>
+              <button id="createAlbumFolderBtn" type="button" class="btn btn-soft btn-sm">📁 ＋ 在 Drive 建立新相簿資料夾</button>
             </div>
 
             <div class="form-row-2">
@@ -249,15 +258,6 @@
               </div>
             </div>
             <button id="saveDriveFoldersBtn" type="button" class="btn btn-sky btn-sm">💾 儲存資料夾設定並重新同步</button>
-          </div>
-
-          <!-- Album Metadata Management -->
-          <div class="card-box">
-            <div class="card-box-title">
-              <span>🎨 相簿顯示管理（自訂名稱、封面、排序與隱藏）</span>
-              <button id="saveAlbumMetaBtn" type="button" class="btn btn-primary btn-sm">💾 儲存所有相簿設定</button>
-            </div>
-            <div id="adminAlbumGrid" class="album-admin-grid"></div>
           </div>
         </section>
 
@@ -490,8 +490,8 @@
     </div>
   </div>
 
-  <script src="js/config.js?v=20261229-3"></script>
-  <script src="js/api.js?v=20261229-3"></script>
-  <script src="js/admin.js?v=20261229-3"></script>
+  <script src="js/config.js?v=20261229-4"></script>
+  <script src="js/api.js?v=20261229-4"></script>
+  <script src="js/admin.js?v=20261229-4"></script>
 </body>
 </html>

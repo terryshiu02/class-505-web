@@ -164,8 +164,15 @@
               const dm = defMeta.find((m) => m.folderId === da.folderId);
               if (dm) {
                 const mIdx = parsed.albumMeta.findIndex((m) => m.folderId === da.folderId);
-                if (mIdx >= 0) parsed.albumMeta[mIdx] = deepClone(dm);
-                else parsed.albumMeta.unshift(deepClone(dm));
+                if (mIdx >= 0) {
+                  const prev = parsed.albumMeta[mIdx];
+                  const prevCover = String(prev.coverUrl || "");
+                  // 保留老師在後台手動指定的真實封面（僅清除舊版內嵌 SVG 佔位封面）
+                  const keepCover = prevCover && !prevCover.startsWith("data:image/svg+xml") ? prevCover : (dm.coverUrl || "");
+                  parsed.albumMeta[mIdx] = Object.assign({}, deepClone(dm), prev, { coverUrl: keepCover });
+                } else {
+                  parsed.albumMeta.unshift(deepClone(dm));
+                }
               }
               if (parsed.settings && !String(da.folderId).startsWith("demo-")) {
                 const curExtra = String(parsed.settings.extraDriveFolderIds || "")
@@ -531,6 +538,34 @@
 
       saveLocalStore(local);
       return { ok: true, folderId };
+    },
+
+    async updateAlbumCover(folderId, coverUrl, currentData) {
+      const targetId = String(folderId || "").trim();
+      if (!targetId) throw new Error("缺少相簿資料夾 ID");
+      const normalizedCover = (coverUrl || "").trim() ? normalizeImageUrl(coverUrl, 1000) : "";
+
+      const baseMeta = (currentData && Array.isArray(currentData.albumMeta))
+        ? deepClone(currentData.albumMeta)
+        : (isCloudMode() ? [] : deepClone(loadLocalStore().albumMeta || []));
+
+      const idx = baseMeta.findIndex((m) => String(m.folderId) === targetId);
+      if (idx >= 0) {
+        baseMeta[idx].coverUrl = normalizedCover;
+      } else {
+        const alb = ((currentData && currentData.albums) || []).find((a) => String(a.folderId) === targetId);
+        baseMeta.push({
+          folderId: targetId,
+          customTitle: alb ? alb.displayTitle : "",
+          description: alb ? alb.description : "",
+          coverUrl: normalizedCover,
+          hidden: false,
+          sortOrder: 0
+        });
+      }
+
+      await this.saveCollection("albumMeta", baseMeta);
+      return { ok: true, coverUrl: normalizedCover, albumMeta: baseMeta };
     },
 
     async uploadPhotoToDrive({ folderId, fileName, mimeType, base64Data, dataUrl }) {

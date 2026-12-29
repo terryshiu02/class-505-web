@@ -7,8 +7,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/theme.css?v=20261229-3">
-  <link rel="stylesheet" href="css/main.css?v=20261229-3">
+  <link rel="stylesheet" href="css/theme.css?v=20261229-4">
+  <link rel="stylesheet" href="css/main.css?v=20261229-4">
 </head>
 <body>
   <!-- Demo Mode Notice Banner -->
@@ -225,8 +225,9 @@
               <p id="currentAlbumDesc" style="font-size:0.86rem; color:var(--ink-secondary);"></p>
             </div>
           </div>
-          <div style="display:flex; gap:10px; align-items:center;">
+          <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
             <span id="currentAlbumCount" class="badge badge-green">0 張照片</span>
+            <button id="adminEditCoverShortcutBtn" type="button" class="btn btn-outline btn-sm" style="display:none;">🖼️ 後台選擇封面</button>
             <a id="currentAlbumDriveLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-soft btn-sm">☁️ 在 Drive 查看</a>
           </div>
         </div>
@@ -389,6 +390,7 @@
     <div class="lightbox-topbar">
       <div id="lightboxCounter" class="lightbox-counter">1 / 1</div>
       <div class="lightbox-actions">
+        <button id="lightboxSetCoverBtn" class="lightbox-btn" type="button" style="display:none; background:rgba(87,128,72,0.88);">⭐ 設為相簿封面</button>
         <a id="lightboxDriveBtn" href="#" target="_blank" rel="noopener noreferrer" class="lightbox-btn">☁️ 開啟原圖</a>
         <button id="lightboxClose" class="lightbox-btn" type="button">✕ 關閉</button>
       </div>
@@ -401,8 +403,8 @@
     <div id="lightboxCaption" class="lightbox-caption"></div>
   </div>
 
-  <script src="js/config.js?v=20261229-3"></script>
-  <script src="js/api.js?v=20261229-3"></script>
-  <script src="js/main.js?v=20261229-3"></script>
+  <script src="js/config.js?v=20261229-4"></script>
+  <script src="js/api.js?v=20261229-4"></script>
+  <script src="js/main.js?v=20261229-4"></script>
 </body>
 </html>
