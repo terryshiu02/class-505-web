@@ -24,6 +24,18 @@
     return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg.trim());
   }
 
+  // 建立 Google Drive 真實照片物件（Google 縮圖伺服器會自動將 .HEIC 轉為瀏覽器相容 JPEG）
+  function drivePhoto(id, name, dateCreated = "115學年度") {
+    return {
+      id,
+      name,
+      thumbnailUrl: `https://drive.google.com/thumbnail?id=${id}&sz=w800`,
+      fullUrl: `https://drive.google.com/thumbnail?id=${id}&sz=w2000`,
+      viewUrl: `https://drive.google.com/file/d/${id}/view`,
+      dateCreated
+    };
+  }
+
   window.CLASS_CONFIG = {
     /**
      * 部署完 gas/Code.gs 後，將 Google Apps Script 網路應用程式網址貼到這裡，
@@ -306,10 +318,10 @@
       albumMeta: [
         {
           folderId: "1UpJKmPuiF56AsIywn1tGsi1NNtnncVMj",
-          syncRev: 1,
+          syncRev: 2,
           customTitle: "升上五年級的我",
           description: "記錄升上五年級的成長點滴與精彩校園生活！",
-          coverUrl: makeIllustration("#E6F3EC", "#EAF4FC", "🌟", "升上五年級的我", "505 班雲端相簿"),
+          coverUrl: "",
           hidden: false,
           sortOrder: 0
         },
@@ -339,15 +351,66 @@
         }
       ],
 
-      // 本機展示模式用的模擬相簿（連線 GAS 後會由 Google Drive 即時取代）
+      // 本機展示模式用的相簿（連線 GAS 後會由 Google Drive 即時掃描更新）
       demoAlbums: [
         {
           folderId: "1UpJKmPuiF56AsIywn1tGsi1NNtnncVMj",
-          syncRev: 1,
+          syncRev: 2,
           folderName: "升上五年級的我",
           driveUrl: "https://drive.google.com/drive/folders/1UpJKmPuiF56AsIywn1tGsi1NNtnncVMj",
-          updatedAt: "2026-12-28",
-          photos: []
+          updatedAt: "2026-12-29",
+          photos: [
+            drivePhoto("1Loep8WbSANsaTXG7iOV6QPY4Wp0FKLIy", "IMG_3629.HEIC"),
+            drivePhoto("1WknsbHa7CwQ9quZbg_7HMkfA_5wgG8-3", "IMG_3631.HEIC"),
+            drivePhoto("1oGSuEK8nwR6KRcHl7yFIiDYUm6g0D5pa", "IMG_3633.HEIC"),
+            drivePhoto("1O6ZjIP5NsWFx5LhHYOc107-iBl1E3Cgu", "IMG_3635.HEIC"),
+            drivePhoto("1SmtA43wOXE2LAnwKMlyXk_AFkVbh6B_M", "IMG_3637.HEIC"),
+            drivePhoto("1vLRpXF1tjqke0PeDsmrWMJcxKLS5n23e", "IMG_3640.HEIC"),
+            drivePhoto("1BMNFa4f7zK2WujU4H7_UAM8Q9fwyAWBd", "IMG_3641.HEIC"),
+            drivePhoto("1-4bJruFYXxhMwVEcC0OL0T-7vuhmzkY_", "IMG_3644.HEIC"),
+            drivePhoto("1G-DQwMSdFkSKWzD6z_uibNb66yQ8ZKxQ", "IMG_3646.HEIC"),
+            drivePhoto("1z_1imNP1x6iw6lyMnvt7VBMsRxyDvvDi", "IMG_3649.HEIC"),
+            drivePhoto("1aq1jMcUY_SHtkE5ThfiOSh2fOLTUJoY-", "IMG_3650.HEIC"),
+            drivePhoto("1Wnb2myzCbHRo1nL-ndZFJtrmvngkTh0m", "IMG_3651.HEIC"),
+            drivePhoto("1RFXWB3FU5cy-j-I3Ixet9LfKcVSAkB50", "IMG_3653.HEIC"),
+            drivePhoto("1RWz4N3J-z00q4sP6ieCjxlY1it3A_quY", "IMG_3654.HEIC"),
+            drivePhoto("1Aq7UyfJwTETejJA3cqe18Y953oz7Nofo", "IMG_3657.HEIC"),
+            drivePhoto("1bBjk2N0yJK7tTFb2a9lmqSD8OMY36XIO", "IMG_3658.HEIC"),
+            drivePhoto("1lNlBWCiXg0ksKWw6GZyHqyyX1x1sJVau", "IMG_3661.HEIC"),
+            drivePhoto("1cIOVJvONsuK6F7zJqYVimy7A3LwSbpud", "IMG_3665.HEIC"),
+            drivePhoto("1xexHnkjEOTt_Nr5lh_Gao0aZsv6--R2J", "IMG_3666.HEIC"),
+            drivePhoto("1m-QiT9pususdw1pjrqHrdzA32WT6DmWK", "IMG_3668.HEIC"),
+            drivePhoto("1tNH7Pqs-9LY-kKJ7bZTGATvbW2TP7Zrg", "IMG_3671.HEIC"),
+            drivePhoto("1hvC4Hw7aoOd13Vs79yR6Aq7eo5gcWlFJ", "IMG_3672.HEIC"),
+            drivePhoto("1G0DiheW0jWeCdw-xwMXW1OE0T3chS6OY", "IMG_3674.HEIC"),
+            drivePhoto("1PVwQpQItxIEB70mWs3hSDcuRHvSWIahF", "IMG_3677.HEIC"),
+            drivePhoto("1dVnDvr1FRDJ5G5s9tBPX9kgeTtbUc0Xy", "IMG_3679.HEIC"),
+            drivePhoto("1R3k_7GbilIY-UUu3NenU3oxHzd_BMF3Y", "IMG_3680.HEIC"),
+            drivePhoto("1bSLftCBON97RpboIhT-2CNOIV7sPna66", "IMG_3682.HEIC"),
+            drivePhoto("12eqA49Lw88pTOXq4V7vV88rkyGX450lP", "IMG_3684.HEIC"),
+            drivePhoto("1jJnei3s4Ox9OVmyXEBlooBdn12LGr9p5", "IMG_3686.HEIC"),
+            drivePhoto("1kHqhniYSxypVx_RVXwAunYcZqTrz9em1", "IMG_3688.HEIC"),
+            drivePhoto("1S0AiB-Cx6-Rc-g8QnwFEPuyUPhLUgYcd", "IMG_3691.HEIC"),
+            drivePhoto("1kaFVEuDe4WAk7oJ2beQw61Jb3MCr8w9O", "IMG_3692.HEIC"),
+            drivePhoto("1vsaS0qD7bwYQNK5UwCvRlapAeNp3hDhQ", "IMG_3695.HEIC"),
+            drivePhoto("1vY6zmQ2JRURlR60_TijjXeP0GeSzhuIQ", "IMG_3696.HEIC"),
+            drivePhoto("1ZYYvn1hG69lpf29NG9yJ7s6qwFRRxRqR", "IMG_3699.HEIC"),
+            drivePhoto("1QQifqegnTY_tueeXt1PQDnC5-oC0tQOW", "IMG_3702.HEIC"),
+            drivePhoto("1he75ioJIr51J_WsAI2dL4I6D8AnILtmW", "IMG_3704.HEIC"),
+            drivePhoto("18oaZqqZu97PASRhLl2479-mUSHBGiOTP", "IMG_3708.HEIC"),
+            drivePhoto("1lpjkf8Gzmm8lM1qcxnSQuukQnuTZ6cGL", "IMG_3710.HEIC"),
+            drivePhoto("1fG631cs_NY5hSUZZoc7y84xDYBHq8E4Y", "IMG_3711.HEIC"),
+            drivePhoto("1yT8Qt2X5cekI3I2QVxQdXO6Ou05eP-le", "IMG_3716.HEIC"),
+            drivePhoto("1z2wjlBEQjbS1svCewL6mcZOwE5fD5ynq", "IMG_3718.HEIC"),
+            drivePhoto("1INM-R7DlfsMvp8txSYTFUs_J6yBmwod9", "IMG_3724.HEIC"),
+            drivePhoto("1l1cv5HgXsaP1bpTdDZa6wdg0IGzuXBoz", "IMG_3727.HEIC"),
+            drivePhoto("1GMVJ5jGbsxOLGpYXS0QQiEIBDx2gmuWi", "IMG_3729.HEIC"),
+            drivePhoto("1EIR16IVHMUp7dPNymwxAIk2tZ9NWTg9U", "IMG_3731.HEIC"),
+            drivePhoto("1pYYR6MjNofBdu5AjahZo74DHDEVbD_Oo", "IMG_3733.HEIC"),
+            drivePhoto("1bHhKp1PMrZXjnZ9ECOVpIS6zKMCDRgMB", "IMG_3737.HEIC"),
+            drivePhoto("1AqepYzG-trLNyon45cuV5iK_Q1oMUzZR", "IMG_4544.JPG"),
+            drivePhoto("1hjZAh5Y66v-frBrukpViJrk7X3E52W8j", "IMG_4545.JPG")
+          ]
         },
         {
           folderId: "demo-album-1",
