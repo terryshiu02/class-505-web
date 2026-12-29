@@ -69,8 +69,9 @@
         teacherName: "導師 老師",
         teacherTitle: "505 班導師",
         teacherAvatar: "🌱",
+        teacherMessageSyncRev: 2,
         teacherMessage:
-          "親愛的 505 家長與小朋友們：\n\n歡迎來到我們的班級網頁！這裡會定期更新最新公告、每日聯絡簿、課表行事曆，以及連動 Google 雲端硬碟的班級相簿。\n\n希望透過這個溫馨的小空間，讓親師溝通更即時，也一起收藏孩子們在高年級的珍貴回憶！",
+          "親愛的家長您好：\n\n歡迎來到505班級網頁！這裡記錄了孩子們在校學習與成長的點滴。相簿中的照片皆是珍貴回憶，歡迎家長自行下載收藏，與家人分享精彩時刻。\n\n同時也溫馨提醒，為保護孩子的隱私與肖像權，照片僅供家庭留念，請勿隨意外流轉傳，更不可作為任何非法或不當用途。感謝您的配合，讓我們一起守護孩子健康快樂成長！",
         driveFolderId: "1D2_pVGxUd02Rmx6_GaTYcm0iuitmzGHT",
         extraDriveFolderIds: "1Cluai2H0FXHlrGvhpPyB0iOsAEE-5TCB,1tY4PFRQtNn6L8bxk_f2C7iGdx475T0UC,1UpJKmPuiF56AsIywn1tGsi1NNtnncVMj",
         countdownEnabled: true,

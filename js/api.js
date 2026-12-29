@@ -88,7 +88,7 @@
         migratedRaw = migratedRaw.split("drive.google.com/drive/u/0/folders/").join("drive.google.com/drive/folders/");
         const parsed = JSON.parse(migratedRaw);
         let dirty = migratedRaw !== raw;
-        // 確保 settings 自動補齊新增的預設欄位（例如首頁倒數計時器）
+        // 確保 settings 自動補齊新增的預設欄位（例如首頁倒數計時器），並同步最新預設導師的話版本
         if (parsed.settings) {
           const defSettings = deepClone(window.CLASS_CONFIG.DEFAULT_DATA.settings);
           Object.keys(defSettings).forEach((k) => {
@@ -97,6 +97,15 @@
               dirty = true;
             }
           });
+          if (
+            defSettings.teacherMessageSyncRev &&
+            parsed._syncedTeacherMsgRev !== defSettings.teacherMessageSyncRev
+          ) {
+            parsed.settings.teacherMessage = defSettings.teacherMessage;
+            parsed.settings.teacherMessageSyncRev = defSettings.teacherMessageSyncRev;
+            parsed._syncedTeacherMsgRev = defSettings.teacherMessageSyncRev;
+            dirty = true;
+          }
         }
         // 自動將舊版範例課表升級為 115 學年度五信正式課表
         if (
@@ -207,6 +216,9 @@
       console.warn("讀取本機資料失敗，回復預設值：", e);
     }
     const init = deepClone(window.CLASS_CONFIG.DEFAULT_DATA);
+    if (init.settings && init.settings.teacherMessageSyncRev) {
+      init._syncedTeacherMsgRev = init.settings.teacherMessageSyncRev;
+    }
     saveLocalStore(init);
     return init;
   }
