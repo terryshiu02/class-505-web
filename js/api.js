@@ -146,9 +146,17 @@
           });
           parsed._syncedContactIds = Array.from(synced);
         }
-        // 自動合併程式碼中新加入的雲端相簿（如「升上五年級的我」）
+        // 自動移除最初的 3 本範例相簿，並同步新加入的真實雲端相簿
         if (Array.isArray(parsed.demoAlbums) && Array.isArray(parsed.albumMeta)) {
-          const syncedAlbums = new Set(parsed._syncedAlbumIds || ["demo-album-1", "demo-album-2", "demo-album-3"]);
+          const sampleIds = new Set(["demo-album-1", "demo-album-2", "demo-album-3"]);
+          const beforeAlbLen = parsed.demoAlbums.length;
+          const beforeMetaLen = parsed.albumMeta.length;
+          parsed.demoAlbums = parsed.demoAlbums.filter((a) => a && !sampleIds.has(a.folderId));
+          parsed.albumMeta = parsed.albumMeta.filter((m) => m && !sampleIds.has(m.folderId));
+          if (parsed.demoAlbums.length !== beforeAlbLen || parsed.albumMeta.length !== beforeMetaLen) {
+            dirty = true;
+          }
+          const syncedAlbums = new Set(parsed._syncedAlbumIds || []);
           const defAlbums = window.CLASS_CONFIG.DEFAULT_DATA.demoAlbums || [];
           const defMeta = window.CLASS_CONFIG.DEFAULT_DATA.albumMeta || [];
           defAlbums.forEach((da) => {

@@ -333,30 +333,6 @@
           coverUrl: "",
           hidden: false,
           sortOrder: 0
-        },
-        {
-          folderId: "demo-album-1",
-          customTitle: "2026 秋季運動會精彩花絮",
-          description: "大隊接力、趣味競賽與全班加油吶喊的熱血瞬間！（連結 GAS 後將自動顯示您雲端硬碟的真實資料夾）",
-          coverUrl: "",
-          hidden: false,
-          sortOrder: 1
-        },
-        {
-          folderId: "demo-album-2",
-          customTitle: "自然課生態觀察與實驗日",
-          description: "動手做顯微鏡觀察與校園植物寫生紀錄。",
-          coverUrl: "",
-          hidden: false,
-          sortOrder: 2
-        },
-        {
-          folderId: "demo-album-3",
-          customTitle: "班級閱讀角與美勞作品展",
-          description: "溫馨的午間共讀時光與創意美術成果分享。",
-          coverUrl: "",
-          hidden: false,
-          sortOrder: 3
         }
       ],
 
@@ -563,86 +539,6 @@
             drivePhoto("1bHhKp1PMrZXjnZ9ECOVpIS6zKMCDRgMB", "IMG_3737.HEIC"),
             drivePhoto("1AqepYzG-trLNyon45cuV5iK_Q1oMUzZR", "IMG_4544.JPG"),
             drivePhoto("1hjZAh5Y66v-frBrukpViJrk7X3E52W8j", "IMG_4545.JPG")
-          ]
-        },
-        {
-          folderId: "demo-album-1",
-          folderName: "2026 秋季運動會精彩花絮",
-          driveUrl: "https://drive.google.com/drive/folders/1D2_pVGxUd02Rmx6_GaTYcm0iuitmzGHT",
-          updatedAt: "2026-12-20",
-          photos: [
-            {
-              id: "demo-p1",
-              name: "大隊接力起跑瞬間.jpg",
-              thumbnailUrl: makeIllustration("#E6F3EC", "#D4EBF8", "🏃", "大隊接力起跑瞬間", "展示照片 1 · 連線 GAS 後自動讀取您的 Drive"),
-              fullUrl: makeIllustration("#E6F3EC", "#D4EBF8", "🏃", "大隊接力起跑瞬間", "展示照片 1 · 連線 GAS 後自動讀取您的 Drive"),
-              viewUrl: "https://drive.google.com/drive/folders/1D2_pVGxUd02Rmx6_GaTYcm0iuitmzGHT",
-              dateCreated: "2026-12-20"
-            },
-            {
-              id: "demo-p2",
-              name: "趣味競賽合作無間.jpg",
-              thumbnailUrl: makeIllustration("#FDF4E3", "#E6F3EC", "🎉", "趣味競賽合作無間", "展示照片 2 · 支援大圖燈箱與鍵盤左右切換"),
-              fullUrl: makeIllustration("#FDF4E3", "#E6F3EC", "🎉", "趣味競賽合作無間", "展示照片 2 · 支援大圖燈箱與鍵盤左右切換"),
-              viewUrl: "https://drive.google.com/drive/folders/1D2_pVGxUd02Rmx6_GaTYcm0iuitmzGHT",
-              dateCreated: "2026-12-20"
-            },
-            {
-              id: "demo-p3",
-              name: "505 全班大合照.jpg",
-              thumbnailUrl: makeIllustration("#EAF4FC", "#FDF4E3", "📸", "505 全班大合照", "展示照片 3 · 可在後台自訂相簿封面與隱藏相簿"),
-              fullUrl: makeIllustration("#EAF4FC", "#FDF4E3", "📸", "505 全班大合照", "展示照片 3 · 可在後台自訂相簿封面與隱藏相簿"),
-              viewUrl: "https://drive.google.com/drive/folders/1D2_pVGxUd02Rmx6_GaTYcm0iuitmzGHT",
-              dateCreated: "2026-12-20"
-            }
-          ]
-        },
-        {
-          folderId: "demo-album-2",
-          folderName: "自然課生態觀察與實驗日",
-          driveUrl: "https://drive.google.com/drive/folders/1D2_pVGxUd02Rmx6_GaTYcm0iuitmzGHT",
-          updatedAt: "2026-12-14",
-          photos: [
-            {
-              id: "demo-p4",
-              name: "顯微鏡葉片觀察.jpg",
-              thumbnailUrl: makeIllustration("#E7F5EE", "#F3EFE6", "🔬", "顯微鏡葉片觀察", "自然探索相簿範例 1"),
-              fullUrl: makeIllustration("#E7F5EE", "#F3EFE6", "🔬", "顯微鏡葉片觀察", "自然探索相簿範例 1"),
-              viewUrl: "https://drive.google.com/drive/folders/1D2_pVGxUd02Rmx6_GaTYcm0iuitmzGHT",
-              dateCreated: "2026-12-14"
-            },
-            {
-              id: "demo-p5",
-              name: "校園植物寫生紀錄.jpg",
-              thumbnailUrl: makeIllustration("#F2F8E9", "#EBF4FC", "🌿", "校園植物寫生紀錄", "自然探索相簿範例 2"),
-              fullUrl: makeIllustration("#F2F8E9", "#EBF4FC", "🌿", "校園植物寫生紀錄", "自然探索相簿範例 2"),
-              viewUrl: "https://drive.google.com/drive/folders/1D2_pVGxUd02Rmx6_GaTYcm0iuitmzGHT",
-              dateCreated: "2026-12-14"
-            }
-          ]
-        },
-        {
-          folderId: "demo-album-3",
-          folderName: "班級閱讀角與美勞作品展",
-          driveUrl: "https://drive.google.com/drive/folders/1D2_pVGxUd02Rmx6_GaTYcm0iuitmzGHT",
-          updatedAt: "2026-12-08",
-          photos: [
-            {
-              id: "demo-p6",
-              name: "午間靜心閱讀時光.jpg",
-              thumbnailUrl: makeIllustration("#FEF6E4", "#FDEEE9", "📖", "午間靜心閱讀時光", "閱讀與美勞相簿範例 1"),
-              fullUrl: makeIllustration("#FEF6E4", "#FDEEE9", "📖", "午間靜心閱讀時光", "閱讀與美勞相簿範例 1"),
-              viewUrl: "https://drive.google.com/drive/folders/1D2_pVGxUd02Rmx6_GaTYcm0iuitmzGHT",
-              dateCreated: "2026-12-08"
-            },
-            {
-              id: "demo-p7",
-              name: "冬日彩繪卡片創作.jpg",
-              thumbnailUrl: makeIllustration("#F0EFFA", "#EAF4FC", "🖌️", "冬日彩繪卡片創作", "閱讀與美勞相簿範例 2"),
-              fullUrl: makeIllustration("#F0EFFA", "#EAF4FC", "🖌️", "冬日彩繪卡片創作", "閱讀與美勞相簿範例 2"),
-              viewUrl: "https://drive.google.com/drive/folders/1D2_pVGxUd02Rmx6_GaTYcm0iuitmzGHT",
-              dateCreated: "2026-12-08"
-            }
           ]
         }
       ]
