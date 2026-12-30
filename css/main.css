@@ -143,135 +143,54 @@
   border-bottom: 1px solid var(--border);
 }
 
-/* Framed Watercolor Campus Showcase */
+/* Framed Watercolor Campus Panoramic Cover */
 .campus-showcase {
   position: relative;
   background: var(--surface);
-  padding: 12px;
-  border-radius: 26px;
+  padding: 10px;
+  border-radius: 24px;
   border: 1.5px solid var(--border-strong);
   box-shadow: var(--shadow-md);
-  margin-bottom: 32px;
+  margin-bottom: 28px;
+  cursor: zoom-in;
 }
 
 .campus-showcase::before,
 .campus-showcase::after {
   content: "";
   position: absolute;
-  width: 84px;
-  height: 20px;
+  width: 80px;
+  height: 18px;
   z-index: 4;
   border-radius: 3px;
   pointer-events: none;
 }
 
 .campus-showcase::before {
-  top: -9px;
-  left: 34px;
-  transform: rotate(-3deg);
+  top: -8px;
+  left: 32px;
+  transform: rotate(-2.8deg);
   background: rgba(107, 169, 220, 0.42);
 }
 
 .campus-showcase::after {
-  top: -9px;
-  right: 34px;
+  top: -8px;
+  right: 32px;
   transform: rotate(2.5deg);
   background: rgba(212, 104, 72, 0.36);
 }
 
 .campus-stage {
-  position: relative;
   width: 100%;
-  aspect-ratio: 16 / 7.8;
-  border-radius: 18px;
+  border-radius: 16px;
   overflow: hidden;
-  background: #F3EEE2;
+  background: #F4EFE4;
 }
 
-.campus-slide {
-  position: absolute;
-  inset: 0;
+.campus-cover-img {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 78%;
-  opacity: 0;
-  transform: scale(1.015);
-  transition: opacity 0.85s ease, transform 1.2s ease;
-  pointer-events: none;
-}
-
-.campus-slide.active {
-  opacity: 1;
-  transform: scale(1);
-  pointer-events: auto;
-}
-
-.campus-controls {
-  position: absolute;
-  left: 16px;
-  right: 16px;
-  bottom: 14px;
-  z-index: 3;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  flex-wrap: wrap;
-  pointer-events: none;
-}
-
-.campus-scene-tabs {
-  pointer-events: auto;
-  display: inline-flex;
-  gap: 6px;
-  padding: 5px;
-  border-radius: var(--radius-pill);
-  background: rgba(255, 254, 250, 0.88);
-  backdrop-filter: blur(8px);
-  border: 1px solid rgba(207, 196, 174, 0.9);
-  box-shadow: var(--shadow-sm);
-}
-
-.campus-tab {
-  border: none;
-  background: transparent;
-  padding: 6px 14px;
-  border-radius: var(--radius-pill);
-  font-size: 0.84rem;
-  font-weight: 700;
-  color: var(--ink-secondary);
-  transition: var(--transition);
-}
-
-.campus-tab:hover {
-  color: var(--primary-dark);
-}
-
-.campus-tab.active {
-  background: var(--primary);
-  color: #FFFFFF;
-  box-shadow: 0 2px 8px rgba(87, 128, 72, 0.28);
-}
-
-.campus-zoom-btn {
-  pointer-events: auto;
-  border: 1px solid rgba(207, 196, 174, 0.9);
-  background: rgba(255, 254, 250, 0.88);
-  backdrop-filter: blur(8px);
-  color: var(--ink);
-  padding: 7px 14px;
-  border-radius: var(--radius-pill);
-  font-size: 0.82rem;
-  font-weight: 700;
-  box-shadow: var(--shadow-sm);
-  transition: var(--transition);
-}
-
-.campus-zoom-btn:hover {
-  background: var(--surface);
-  color: var(--primary-dark);
-  border-color: var(--primary);
+  height: auto;
+  display: block;
 }
 
 .hero-grid {
@@ -1432,73 +1351,6 @@
   color: var(--ink-secondary);
 }
 
-/* Pre-Footer Hand-Drawn Campus Postcards & Footer */
-.campus-postcards-band {
-  padding: 52px 0 58px;
-  background: var(--bg-soft);
-  border-top: 1px solid var(--border);
-}
-
-.campus-postcards-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 24px;
-}
-
-.campus-postcard {
-  background: var(--surface);
-  border: 1.5px solid var(--border-strong);
-  border-radius: var(--radius-lg);
-  padding: 12px 12px 16px;
-  box-shadow: var(--shadow-sm);
-  transition: var(--transition);
-  cursor: zoom-in;
-}
-
-.campus-postcard:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--shadow-md);
-  border-color: var(--primary-border);
-}
-
-.campus-postcard-img {
-  aspect-ratio: 16 / 9;
-  border-radius: 14px;
-  overflow: hidden;
-  background: #F4EFE4;
-  margin-bottom: 12px;
-}
-
-.campus-postcard-img img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.45s ease;
-}
-
-.campus-postcard:hover .campus-postcard-img img {
-  transform: scale(1.03);
-}
-
-.campus-postcard-caption {
-  padding: 0 6px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-}
-
-.campus-postcard-caption strong {
-  font-family: var(--font-display);
-  font-size: 1.02rem;
-  color: var(--ink);
-}
-
-.campus-postcard-caption span {
-  font-size: 0.83rem;
-  color: var(--ink-muted);
-}
-
 /* Footer */
 .site-footer {
   background: #354238;
@@ -1551,13 +1403,8 @@
 @media (max-width: 960px) {
   .hero-grid,
   .board-grid,
-  .schedule-grid,
-  .campus-postcards-grid {
+  .schedule-grid {
     grid-template-columns: 1fr;
-  }
-
-  .campus-stage {
-    aspect-ratio: 16 / 9;
   }
 
   .countdown-banner {

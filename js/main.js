@@ -798,60 +798,25 @@
       a.addEventListener("click", () => navLinks.classList.remove("open"));
     });
 
-    // Hand-Drawn Campus Illustration Switcher & Lightbox
-    const campusArtworks = [
-      {
-        id: "",
-        name: "新竹縣新豐國民小學 · 校門晨光手繪插畫",
-        thumbnailUrl: "images/campus-gate.jpg",
-        fullUrl: "images/campus-gate.jpg",
-        viewUrl: "images/campus-gate.jpg",
-        dateCreated: "新豐國小校園風景"
-      },
-      {
-        id: "",
-        name: "新竹縣新豐國民小學 · 陽光操場與紅跑道手繪插畫",
-        thumbnailUrl: "images/campus-track.jpg",
-        fullUrl: "images/campus-track.jpg",
-        viewUrl: "images/campus-track.jpg",
-        dateCreated: "新豐國小校園風景"
-      }
-    ];
-    let activeCampusScene = 0;
-    const slides = document.querySelectorAll(".campus-slide");
-    const sceneBtns = document.querySelectorAll("[data-scene-btn]");
-
-    function setCampusScene(idx) {
-      if (!slides.length) return;
-      activeCampusScene = (idx + slides.length) % slides.length;
-      slides.forEach((img, i) => img.classList.toggle("active", i === activeCampusScene));
-      sceneBtns.forEach((btn, i) => btn.classList.toggle("active", i === activeCampusScene));
-    }
-
-    sceneBtns.forEach((btn) => {
-      btn.addEventListener("click", () => setCampusScene(Number(btn.dataset.sceneBtn) || 0));
-    });
-
+    // Hand-Drawn Campus Cover Banner Lightbox
     const showcaseEl = document.getElementById("campusShowcase");
-    if (showcaseEl && slides.length > 1) {
-      let paused = false;
-      showcaseEl.addEventListener("mouseenter", () => { paused = true; });
-      showcaseEl.addEventListener("mouseleave", () => { paused = false; });
-      setInterval(() => {
-        if (!paused && !document.hidden) setCampusScene(activeCampusScene + 1);
-      }, 7500);
-    }
-
-    const campusZoomBtn = document.getElementById("campusZoomBtn");
-    if (campusZoomBtn) {
-      campusZoomBtn.addEventListener("click", () => openLightbox(campusArtworks, activeCampusScene));
-    }
-
-    document.querySelectorAll(".campus-postcard").forEach((card) => {
-      card.addEventListener("click", () => {
-        openLightbox(campusArtworks, Number(card.dataset.campusIdx) || 0);
+    if (showcaseEl) {
+      showcaseEl.addEventListener("click", () => {
+        openLightbox(
+          [
+            {
+              id: "",
+              name: "新竹縣新豐國民小學 · 校園手繪封面",
+              thumbnailUrl: "images/campus-cover.jpg",
+              fullUrl: "images/campus-cover.jpg",
+              viewUrl: "images/campus-cover.jpg",
+              dateCreated: "新豐國小"
+            }
+          ],
+          0
+        );
       });
-    });
+    }
 
     // Gallery buttons
     document.getElementById("refreshGalleryBtn").addEventListener("click", () => loadPage(true));
